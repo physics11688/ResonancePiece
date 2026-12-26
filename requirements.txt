@@ -1,0 +1,11 @@
+numpy
+scipy
+numba
+cadquery
+trimesh
+vtk
+pillow
+matplotlib
+ezdxf
+rtree
+shapely

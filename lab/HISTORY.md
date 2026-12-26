@@ -1,0 +1,104 @@
+# Mouthpiece lab: mouthpieces for an ordinary trumpet
+
+Everything here is **computed** (1D transmission line, modal lip model). Nothing built, nothing measured. "Ordinary trumpet" = digitised 6335 bore (`refT2`),
+an approximation. "Plain" = the generic mouthpiece in `../cad/geom.py`, not a scan of any product. Prior art not searched.
+
+| file | use |
+|---|---|
+| lab.py, scan.py | mouthpiece + horn model with side branches; scan of tuned resonators |
+| mopt.py | optimiser (`mopt.py NAME key=val`) |
+| ptest.py | 42-note playing test, against plain; note-by-note limits R +10 %, threshold +15 % or 50 Pa, attack +15 %, slot width -20 % |
+| rob.py | same mouthpiece on other horns |
+| fit.py, figure.py | quality of the modal fit; picture |
+
+## Results (lip B / A / H)
+| | open 8th (plain -47 c) | notes failing of 42 | R by partial 2,3,4,5,6,8 (lip B) | level |
+|---|---|---|---|---|
+| tuned resonator E2 | -12 | 18 / - / - | 1.00 1.00 0.83 0.83 1.17 1.32 | -1.1 dB |
+| B3 shape, deeper cup | -18 | 3 / - / - | 0.90 0.84 0.84 0.76 0.74 0.93 | +1.1 |
+| B4d (3.2 mm throat) + damped chamber | about -26 | 1 / 8 / 9 | 0.80 0.78 0.81 0.81 0.92 1.00 | +0.4 |
+| **F2 bulged backbore** | **-27** | **1 / 5 / 10** | 0.93 0.90 0.90 0.88 0.99 1.00 | +0.9 |
+| F2d = F2 + damped chamber | about -27 | 0 / 11 / 9 | 0.79 0.76 0.79 0.83 0.95 1.00 | +0.4 |
+
+- Tuned resonators raise the 8th but make many notes heavier: dropped.
+- F2 keeps the plain cup and throat. Only the backbore changes: 8.4 mm at 47 mm, waist 6.9 mm at 59 mm, 6 mm longer.
+- Weak point: attack of the 6th and 8th. Open 8th: 32->36 ms (B), 34->44 (A), 55->72 (H). Most failures are this.
+- Horn dependent (rob.py): with half the misfit the 8th goes -23 -> -4 c, but on horns already in tune it goes 15-27 c sharp.
+- Flow separation at throat, bulge and waist is not in the model; throats narrower than plain are therefore not allowed in the F series.
+  B3, B4, B4d and F2d have not been checked in 3D; nor has F2.
+- E1, E3, A4, A5, D2: some tests used a poor modal fit (`fit.py` z > 0.05); do not quote A4, A5, D2 playing numbers.
+- `play.py` now keeps residues with negative real part when cutting them spoils the fit. refT2 and V4a unchanged; N7 changed in the open fingering only,
+  retested with three lips: still 0/0/0 failing notes. Other N7 numbers in the freeform README predate this.
+
+## Attack of the high notes solved: N2 (same status: computed only)
+- The attack follows the **residue** of the note's own resonance (peak height x width), not the peak height. F2 kept the height of the 8th but lost 11 % residue
+  (6th: 23 %). `mopt.py` now takes the residue as a target (pr, tol, t8), a fine backbore (fine=1), a throat never narrower than plain, a limit on the
+  tuning-slide shift (sh) and the damped chamber together with the shape (kind=damp).
+- **N2**: plain cup and throat; 3.7 mm bore kept to 34 mm, bulge 9.8 mm at 60 mm, waist 6.0 mm at 80 mm, 91 mm long; chamber 3 mL at 54 mm behind 3.5e7 Pa s/m3.
+
+| lip B / A / H | F2 | N2 |
+|---|---|---|
+| failing notes of 42 | 1 / 5 / 10 | **0 / 0 / 1** (123, 8th: threshold +18 %) |
+| attack of the 8th, mean ratio | 1.07 / 1.18 / 1.27 | **1.00 / 1.00 / 0.98** |
+| open F4 resistance | 0.94 / 0.87 / 0.86 | **0.73 / 0.67 / 0.69** |
+| open 8th pitch (plain -47 c) | -27 | -30 |
+| level | +0.9 / +0.9 / +1.0 dB | **-1.3 / -1.0 / -1.3 dB** |
+
+- Price: about 1 dB quieter; whole instrument 29 c flatter than with the plain mouthpiece (slide must go in, very roughly 12 mm); still horn dependent
+  (8th +12 to +20 c on horns already in tune).
+- Not in the model: pressure lost by flow separation in the bulge. Upper bound = kinetic pressure in the throat: a few % of the mouth pressure at F4,
+  around 15 % at the high B-flat.
+- N4 (shallower cup) is similar but its modal fit is 6-8 %; G4 stronger damping, -2.7 dB. The present protomp chamber (film B) is not matched to N2.
+
+## Can the attack beat the plain mouthpiece? R1, R2 (computed only)
+Residue asked to be 1-2 dB ABOVE plain (`tol=-1`, `-2`).
+
+| lip B / A / H | N2 | R1 (plain cup) | R2 (shallower cup) |
+|---|---|---|---|
+| failing notes | 0 / 0 / 1 | 1 / 1 / 0 (open 6th R +11 %) | 6 / 5 / 5 |
+| attack, open 8th (plain 32 / 34 / 55 ms) | 31 / 34 / 52 | 30 / 32 / 46 | 30 / 32 / 46 |
+| attack, mean of 42 notes | - | -3 / -3 / -4 % | about -5 to -7 % |
+| open 8th pitch (plain -47 c) | -30 | -38 | -39 |
+| level | -1.3 / -1.0 / -1.3 | -1.7 / -1.4 / -1.8 dB | -1.6 / -1.2 / -1.6 dB |
+
+The gain is small except for the open 8th with lip H (-16 %). Without the chamber (R4) residue also rises, but the peaks rise too (heavier); not play-tested.
+Attack = growth of the tone at constant mouth pressure; tonguing is not modelled.
+
+## Adopted: N2, prototype set in proto_N2/ (never built)
+Chosen over R1 (faster attack, but pitch and level worse, open 6th heavier). CAD from `../cad` with `MP=N2`; `asbuilt.py` tests the real geometry:
+chamber at the joint (60 mm), 0.1 mm slit film of 103 deg incl. its inertance. Failing notes 0 / 1 / 0 (B / A / H), open F4 R 0.70 / 0.65 / 0.67, open 8th -32 c,
+level -1.2 / -0.9 / -1.2 dB. Blank film: 4 failing (lip B). Film 0.08 mm behaves like A, 0.12 mm like C. Modal fit 5.2 % on two fingerings (13, 123).
+
+## N3: shorter and smaller (proto_N3/, never built)
+- 85 mm long (N2 91), chamber 2 mL (3), flange 34 mm (38), widening behind the throat at most about 9 deg half angle (N2 about 14; less risk of flow separation).
+- **Better impedance fit:** a damped chamber also has non-oscillating decays that the modal model lacked. `play.modes` now allows them (positive weights only) when the fit
+  error exceeds 5 %; low-frequency error of the chamber mouthpieces 10 % -> 2 %, remaining error up to 6.5 % overall. N2 was retested the same way; the
+  older numbers above (R1, R2, S*, G*, M*, N4 and first N2) predate this and are a little optimistic for the open 6th and the level.
+
+| as built, film B, lip B / A / H | N2 | N3 |
+|---|---|---|
+| failing notes of 42 | 0 / 2 / 0 | 1 / 1 / 1 |
+| largest R ratio, open notes | 1.04 / 1.17 / 0.99 | 1.03 / 1.12 / 1.01 |
+| open F4 R | 0.71 / 0.69 / 0.70 | 0.74 / 0.73 / 0.74 |
+| level | -1.6 / -1.1 / -1.5 dB | -1.3 / -1.0 / -1.3 dB |
+| open 8th (plain -47 c) | -32 | -34 |
+| whole instrument vs plain | -27 c (slide 12 mm) | -17 c (slide 7 mm) |
+
+N3.json = U4.json. T3 (first N3) and U2 were heavier at the open 6th (+21 %). rob.py: 8th +9 to +19 c on horns already in tune.
+
+- **proto_N3_twist/**: same acoustics, closed by a ring nut instead of three bolts (`cad/screw.py`, `render_screw.py`, MP=N3). Two pins keep the rear and the film from turning. CAD: no overlap, 0.2 mm thread clearance. Thread strength and sealing not checked.
+
+- **proto_N3_2part/**: film-free, two parts that screw directly together (`cad/twist2.py`, `render_twist2.py`). The gap is a recess 0.15 mm deep, 32 deg wide in the front end face. Playing test vs plain, lips B/A/H: failing 0/3/1, open F4 R 0.72/0.67/0.71, worst attack 1.00/1.06/1.05, level -1.3/-0.9/-1.3 dB. Depth 0.12 to 0.18 mm: linear check only.
+
+- **proto_N3_dial/**: adjustable without parts to swap (`cad/dial.py`, `shutter.py`, `render_dial.py`). Four 90 deg positions put no window or one of three windows (16/24/32 deg equivalent at 0.15 mm) under a notch. Failing notes, lips B/A/H: shut 4/2/3, 1: 0/0/0, 2: 0/1/0, 3: 0/3/1. Twice the standard strength fails 8/14/14 and was dropped. Slimmed from 33 to 27 mm across (chamber follows the bore; same volume and window resistance; thinner walls).
+
+## Correction: realistic 1-1/2C baseline (cup15.py, bach15.json)
+The generic cup used so far holds 1.6 mL, too much for a 1-1/2C (estimate 1.3, from a measured Bach 7C of 1.1 cc), and the "plain" backbore differs from the Bach 10 measured by Frost (2014). Against cup estimate + measured Bach 10, 87.3 mm (`BASE=bach15 ptest.py cmp`), N3 with the same new cup (`CUP15=1 asbuilt.py`) fails, lips B/A/H: step 1 1/5/4, step 2 5/10/4, step 3 6/12/5. Open partials 2-4 stay lighter (partial 3 R 0.64-0.80), open partial 6 gets heavier (1.21-1.53). N3 must be re-optimised on this baseline before anything is printed. All earlier comparisons against `plain` carry this caveat.
+
+## N5: re-tuned on the realistic baseline (superseded by N6, proto_N5_dial/)
+`mopt.py W0 base=bach15 kind=damp cup=0 fine=1 vd=2 lo=5 wp=2 wr=.5 pr=20 tol=.3 t5=.3 ang=6 wa=3 sh=-6 pos=59 lmax=0 rs=5e7 rmin=4e7 t6=.5 t8=.5` (= N5.json). Heavy notes came from lost residue on partials 6 and 8, now a constraint. Chamber position 49-65 mm hardly matters (W1-W8).
+As built (`MP=N5 RS5=8e7|5.5e7|4e7 H=0.15`), failing notes vs bach15, lips B/A/H: step 1 0/1/2, step 2 0/0/3, step 3 0/3/3; open partial 3 R 0.69-0.84; level -0.4 to -1.3 dB; open 8th -44/-41/-37 c (bach15 -51). Cup volume 1.2 or 1.4 mL in both (step 2, lip B): 0 and 1 failing. Not run: shut position, other horns.
+
+## N6: no note heavier than the reference (current recommendation, ../design/N6/)
+User requirement: added resistance is not acceptable on any note. N5 had single notes up to +21 % (partials 6, 8). Opening the throat to 4.2 mm (radius 2.1 to z=22, fading out at 45) and narrower windows (`MP=N6`, RS5 1.6e8/1.2e8/8e7) removes them: `whole.py bach15_t21 N5pB_h150_shut21 N6pB_h150_s1 N5pB_h150_r12t21 N5pB_h150_s1t21` = reference bored out, steps 0-3. No note above +5 % on the mean of three lips.
+Scatter: a 0.2 % bore change of the reference moves one note by 12 % (`quick.py bach15_n1 bach15_n2`), so single-note differences near 10 % are not resolved. RS5 5.5e7 with the 4.2 mm throat still gives single notes up to 1.33 (`quick.py N5pB_h150_t210`): do not make the windows deeper. Endurance and air use are not modelled.
