@@ -103,6 +103,9 @@ As built (`MP=N5 RS5=8e7|5.5e7|4e7 H=0.15`), failing notes vs bach15, lips B/A/H
 User requirement: added resistance is not acceptable on any note. N5 had single notes up to +21 % (partials 6, 8). Opening the throat to 4.2 mm (radius 2.1 to z=22, fading out at 45) and narrower windows (`MP=N6`, RS5 1.6e8/1.2e8/8e7) removes them: `whole.py bach15_t21 N5pB_h150_shut21 N6pB_h150_s1 N5pB_h150_r12t21 N5pB_h150_s1t21` = reference bored out, steps 0-3. No note above +5 % on the mean of three lips.
 Scatter: a 0.2 % bore change of the reference moves one note by 12 % (`quick.py bach15_n1 bach15_n2`), so single-note differences near 10 % are not resolved. RS5 5.5e7 with the 4.2 mm throat still gives single notes up to 1.33 (`quick.py N5pB_h150_t210`): do not make the windows deeper. Endurance and air use are not modelled.
 
+## Air needed at equal loudness (air.py): the chamber costs air
+Lower R means more flow at the same pressure, not less air for the same sound. At 85/90/95 dB, lip B, against bach15: N6 step 3 flow x1.18, pressure x1.03, air power x1.21 (35 of 42 notes above +5 %; open F4 flow x1.53, pressure x0.92). Shut: flow x1.01, air power x0.98. Reference bored to 4.2 mm: 0.99 / 0.96. Lips A and H not run. The two aims (light feel, little air) therefore need different designs.
+
 ## N7: attack of the 8th restored (superseded by N8; parts only in git history)
 Two open points of N6 were re-measured with a finer test (`slot.py`, `runslot.sh`: 300 lip steps instead of 60, attack over one period without the 2 ms steps, column `attack_fine_s`). Scatter from a 0.2 % bore change of the reference: attack 1 %, width of a single note up to 10 %.
 - **Slot width** of N6 was mostly the coarse lip grid (one step = about 20 cents): the mean over notes equals the reference; worst notes 0.81-0.86, largely fingering 123, partial 8.
@@ -119,5 +122,6 @@ N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the
 - Step 3, lips B/A/H: open F4 R 0.72/0.72/0.74; every note lighter than the reference on the mean of the partials tested in detail, none above +5 % of 42; attack worst 1.05 of all notes; open 8th -40 c (N6 -37, reference -51); threshold +50 Pa at most.
 - Steps 0-2 keep a slower open 8th with lip H only: 1.15 / 1.10 / 1.08.
 - Cup 1.2 / 1.4 mL in both (step 3): no note heavier on the lip mean, single worst 1.15, attack of the 8th at most 1.05.
-- Open question: a 4.7 mm throat uses more air; endurance and flow separation are not modelled. Not run: windows deeper than 0.15 mm, other horns.
+- Air at equal loudness (`air.py`, lip B, steps 0-3): flow x1.02 / 1.12 / 1.16 / 1.21, open F4 x1.05 / 1.39 / 1.47 / 1.67 with pressure x1.01 / 0.91 / 0.92 / 0.88. The chamber costs the air, not the 4.7 mm throat. Lips A and H not run.
+- Endurance and flow separation are not modelled. Not run: windows deeper than 0.15 mm, other horns.
 - Balance (`balance.py`, usual fingerings, mean of three lips): semitone steps of R are no rougher than the reference (rms 9.3-10.2 % against 10.7 %), but the relief is in the low and middle register only. R of partials 6, 8 over partials 3, 4: reference 0.69, N8 steps 0-3 0.65 / 0.76 / 0.81 / 0.87, N6 step 3 0.87. Step 2 is therefore the recommended everyday setting.
