@@ -2,9 +2,10 @@
 kind=helm|damp|both|none pos= V= f0= wp (peak weight) lo (allowed peak loss dB) wr (shape change weight) horn=. Cost: pitch of 7 fingerings, partials 2-10, tuning slide
 free, 3rd slide used on 13/123, against equal temperament + half player offset + common 3D correction; peaks not lower than plain - lo, 2nd/3rd not higher.
 base=NAME: reference mouthpiece NAME.json instead of the generic one; t5,t6,t8: extra residue wanted on partials 5,6,8 (dB).
+thr: throat radius (mm) of the design, from the cup exit to 22 mm, fading out at 45 (0 = as the reference).
 ang: largest wall half-angle (deg) of widening parts behind the throat, wa: its weight."""
 import sys,json,numpy as np,lab as L;from scipy.optimize import least_squares
-CW=L.CW;M=L.M;A=dict(kind='helm',pos=56.,V=1.,f0=860.,wp=1.5,lo=1.,wr=1.,horn='refT2',shape=1,len=1,t=20.,p8=0.,mix=0,rs=1e8,pr=0.,tol=.3,cup=1,fine=0,sh=-99.,p0='',rmin=0.,t8=0.,t6=0.,vd=3.,lmax=6.,ang=0.,wa=0.,base='',t5=0.);out=sys.argv[1] if len(sys.argv)>1 else ''
+CW=L.CW;M=L.M;A=dict(kind='helm',pos=56.,V=1.,f0=860.,wp=1.5,lo=1.,wr=1.,horn='refT2',shape=1,len=1,t=20.,p8=0.,mix=0,rs=1e8,pr=0.,tol=.3,cup=1,fine=0,sh=-99.,p0='',rmin=0.,t8=0.,t6=0.,vd=3.,lmax=6.,ang=0.,wa=0.,base='',t5=0.,thr=0.);out=sys.argv[1] if len(sys.argv)>1 else ''
 for a in sys.argv[2:]:k,v=a.split('=');A[k]=type(A[k])(float(v)) if not isinstance(A[k],str) else v
 NN=len(M.NS);FW=np.array([M.FW[f[0]] for f in M.FING]);PW=np.array(M.WN if not isinstance(M.WN,dict) else [M.WN[n] for n in M.NS],float);PW=np.where(np.array(M.NS)>10,0,PW)
 W=np.sqrt(FW)[:,None]*np.sqrt(PW)[None];W[5:,5:]=0;OFS=M.C3D+.5*M.POFF
@@ -12,6 +13,7 @@ if A['base']:L.BASE=json.load(open(CW+'/'+A['base']+'.json'))['mp']      # other
 b0=np.array(L.BASE['bore'],float);LB=float(b0[-1,0])
 if A['base']:z_=np.unique(np.r_[b0[b0[:,0]<16,0][:-1],16.,np.arange(18.,LB-1,3.),LB]);b0=np.c_[z_,np.interp(z_,*b0.T)]
 if A['fine'] and not A['base']:z_=np.unique(np.r_[b0[:,0],np.arange(24,85,3.)]);b0=np.c_[z_,np.interp(z_,*b0.T)]
+if A['thr']:b0[:,1]=[r if z<8.5 else max(r,A['thr']) if z<=22 else r+max(0.,A['thr']-1.83)*max(0.,(45-z)/23) for z,r in b0]      # start shape only, the reference keeps its throat
 Q0=L.lin(L.BASE,A['horn'])[1];S0=L.RES.copy()
 KN=[0,6,12,18,30,45,58,85]            # shape knots (mm): ln radius change; ends of the cup rim and shank fixed
 if A['fine']:KN=[0,6,12,18,26,34,42,50,58,66,75,85]

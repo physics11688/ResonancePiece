@@ -111,6 +111,22 @@ fn analyse(x:&[f64],dt:f64)->Metrics{
     Metrics{rms,f0:1./(lag*dt),clarity:b,mean}
 }
 
+/// Attack without the 2 ms steps: first time the oscillating part (mean removed) over ONE period of the note reaches
+/// 90 % of its steady rms, interpolated between samples. Counted from the start of the mouth ramp, like `attack_s`.
+fn fine_attack(x:&[f64],a:&Metrics,dt:f64)->f64{
+    if !(a.f0>0.){return f64::NAN}
+    let w=((1./a.f0)/dt).round() as usize;if w<2||x.len()<=w{return f64::NAN}
+    let target=0.9*a.rms;let (mut s,mut q,mut last)=(0.,0.,0.);
+    for i in 0..x.len(){
+        s+=x[i];q+=x[i]*x[i];if i>=w{s-=x[i-w];q-=x[i-w]*x[i-w];}
+        if i+1<w{continue}
+        let m=s/w as f64;let e=(q/w as f64-m*m).max(0.).sqrt();
+        if e>=target{let f=if e>last{(target-last)/(e-last)}else{1.};return (i as f64+f.clamp(0.,1.))*dt}
+        last=e;
+    }
+    f64::NAN
+}
+
 pub fn run(args:&[String])->Result<()>{
     let usage="usage: modal MODES PREFIX play MOUTH_PA LIP_HZ DURATION [DT] | modal MODES PREFIX map P0 P1 NP HZ0 HZ1 NHZ DURATION [DT]";
     if args.len()<5{return Err(usage.into())}
@@ -158,9 +174,9 @@ pub fn run(args:&[String])->Result<()>{
                         // Running 2 ms mean square of the mouthpiece pressure (after removing nothing:
                         // the 30 ms ramp's DC rise is small against oscillation) for the attack time.
                         let win=((0.002/dt).round() as usize).max(1);let mut ring=vec![0.;win];let mut acc=0.;
-                        let mut env=Vec::with_capacity(steps/win+1);let mut flow=0.;
+                        let mut env=Vec::with_capacity(steps/win+1);let mut flow=0.;let mut all=Vec::with_capacity(steps);
                         let r=play(&d,profile,pr,hz,dt,steps,|_,_,pp,y,u,mic|{
-                            let x=pp*pp;acc+=x-ring[i%win];ring[i%win]=x;
+                            all.push(pp);let x=pp*pp;acc+=x-ring[i%win];ring[i%win]=x;
                             if (i+1)%win==0{env.push((acc/win as f64).max(0.).sqrt());}
                             if i>=start{p.push(pp);m.push(mic);gapmin=gapmin.min(y);flow+=u;}i+=1;});
                         let line=match r{
@@ -168,8 +184,8 @@ pub fn run(args:&[String])->Result<()>{
                                 // Attack: first 2 ms block whose rms reaches 90 % of the steady rms.
                                 let target=0.9*(a.rms*a.rms+a.mean*a.mean).sqrt();
                                 let attack=env.iter().position(|&e|e>=target).map_or(f64::NAN,|k|(k+1) as f64*win as f64*dt);
-                                format!("{pr:.3},{hz:.4},ok,{:.6},{:.6},{:.5},{:.6},{:.6},{:.4e},{:.6e},{:.5}",a.rms,a.f0,a.clarity,a.mean,b.rms,gapmin,flow,attack)}
-                            Err(_)=>format!("{pr:.3},{hz:.4},unstable,0,0,0,0,0,0,0,nan"),
+                                format!("{pr:.3},{hz:.4},ok,{:.6},{:.6},{:.5},{:.6},{:.6},{:.4e},{:.6e},{:.5},{:.6}",a.rms,a.f0,a.clarity,a.mean,b.rms,gapmin,flow,attack,fine_attack(&all,&a,dt))}
+                            Err(_)=>format!("{pr:.3},{hz:.4},unstable,0,0,0,0,0,0,0,nan,nan"),
                         };
                         out.push((k,line));
                     }
@@ -179,7 +195,7 @@ pub fn run(args:&[String])->Result<()>{
             });
             rows.sort_by_key(|r|r.0);
             let mut csv=BufWriter::new(fs::File::create(format!("{prefix}.csv"))?);
-            writeln!(csv,"mouth_pa,lip_hz,status,mouthpiece_rms_pa,f0_hz,clarity,mouthpiece_mean_pa,mic_rms_pa,min_gap_m,mean_flow_m3_s,attack_s")?;
+            writeln!(csv,"mouth_pa,lip_hz,status,mouthpiece_rms_pa,f0_hz,clarity,mouthpiece_mean_pa,mic_rms_pa,min_gap_m,mean_flow_m3_s,attack_s,attack_fine_s")?;
             for (_,l) in rows{writeln!(csv,"{l}")?;}
             csv.flush()?;
             eprintln!("modal_map points={} steps={steps} workers={workers} seconds={:.3}",jobs.len(),t.elapsed().as_secs_f64());
@@ -197,6 +213,12 @@ fn check(pressure:f64,hz:f64,duration:f64,dt:f64)->Result<()>{
 #[cfg(test)]
 mod tests{
     use super::*;
+    // A sine growing as 1-exp(-t/tau) reaches 90 % at tau*ln 10, delayed by about half the one-period window.
+    #[test]fn fine_attack_resolves_below_two_ms(){
+        let dt=1./96000.;let f=233.;let go=|tau:f64|{let x:Vec<f64>=(0..28800).map(|i|{let t=i as f64*dt;50.+(1.-(-t/tau).exp())*(2.*std::f64::consts::PI*f*t).sin()}).collect();
+            fine_attack(&x,&Metrics{rms:0.5f64.sqrt(),f0:f,clarity:1.,mean:50.},dt)};
+        let (a,b)=(go(0.010),go(0.0102));assert!((a-0.010*10f64.ln()-0.5/f).abs()<4e-4,"{a}");assert!(b>a+2e-4&&b<a+8e-4,"{a} {b}");
+    }
     // Constant flow: the exact zero-order-hold recursion must settle at Z(0)=d+2Re(-r/a).
     #[test]fn zoh_step_reaches_dc_impedance(){
         let m=Modes{dz:1e5,dh:0.,a:vec![C64{re:-300.,im:2.*std::f64::consts::PI*230.}],rz:vec![C64{re:2e9,im:-5e8}],rh:vec![C64{re:0.,im:0.}]};
