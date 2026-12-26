@@ -120,3 +120,4 @@ N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the
 - Steps 0-2 keep a slower open 8th with lip H only: 1.15 / 1.10 / 1.08.
 - Cup 1.2 / 1.4 mL in both (step 3): no note heavier on the lip mean, single worst 1.15, attack of the 8th at most 1.05.
 - Open question: a 4.7 mm throat uses more air; endurance and flow separation are not modelled. Not run: windows deeper than 0.15 mm, other horns.
+- Balance (`balance.py`, usual fingerings, mean of three lips): semitone steps of R are no rougher than the reference (rms 9.3-10.2 % against 10.7 %), but the relief is in the low and middle register only. R of partials 6, 8 over partials 3, 4: reference 0.69, N8 steps 0-3 0.65 / 0.76 / 0.81 / 0.87, N6 step 3 0.87. Step 2 is therefore the recommended everyday setting.
