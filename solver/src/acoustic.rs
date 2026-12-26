@@ -104,6 +104,9 @@ impl Relax{
         y
     }
 }
+/// Lip opening width in m: 7 mm (trumpet) unless TRUMPETFORGE_LIP_WIDTH_M says otherwise (trombone 12 mm, Velut et al. 2016). Read once.
+fn lip_width()->f64{static W:std::sync::OnceLock<f64>=std::sync::OnceLock::new();
+    *W.get_or_init(||std::env::var("TRUMPETFORGE_LIP_WIDTH_M").ok().and_then(|v|v.parse::<f64>().ok()).filter(|v|(0.002..=0.03).contains(v)).unwrap_or(0.007))}
 #[derive(Clone,Copy,Debug)]
 struct LipProfile{q:f64,mass:f64,gap:f64,axial_ratio:f64,cross:f64,sweep:f64,zopen:f64}
 impl LipProfile{
@@ -113,7 +116,7 @@ impl LipProfile{
         let raw=raw.to_str().ok_or("invalid lip profile")?;
         let p=raw.split(',').map(str::parse::<f64>).collect::<std::result::Result<Vec<_>,_>>()?;
         if !(p.len()==6||p.len()==7)||p.iter().any(|x|!x.is_finite())||!(0.3..=30.).contains(&p[0])||
-            !(0.05..=10.).contains(&p[1])||!(0.000025..=0.0004).contains(&p[2])||
+            !(0.05..=10.).contains(&p[1])||!(0.000025..=0.0006).contains(&p[2])||
             !(0.7..=2.5).contains(&p[3])||p[4].abs()>0.5||!(0.0..=0.00003).contains(&p[5]){
             return Err("invalid lip profile q,mass_area,gap_m,axial_ratio,cross,sweep_area_m2[,z_open]".into())
         }
@@ -127,7 +130,7 @@ struct Lip{y:f64,v:f64,h0:f64,w:f64,q:f64,mass_area:f64,width:f64,axial:f64,axia
 impl Lip{
     fn new(hz:f64)->Self{Self::with_profile(hz,LipProfile::legacy())}
     fn with_profile(hz:f64,profile:LipProfile)->Self{
-        Self{y:profile.gap,v:0.,h0:profile.gap,w:2.*PI*hz,q:profile.q,mass_area:profile.mass,width:0.007,
+        Self{y:profile.gap,v:0.,h0:profile.gap,w:2.*PI*hz,q:profile.q,mass_area:profile.mass,width:lip_width(),
             axial:0.,axial_v:0.,profile}
     }
     // Trapezoidal damped oscillator with explicit pressure force and contact penalty.

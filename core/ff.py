@@ -13,7 +13,7 @@ H0=os.path.dirname(os.path.abspath(__file__));REF=H0
 sys.path.insert(0,H0)
 import fit_mp as FM
 MPV=np.array(json.load(open(REF+'/mp_blue_free.json'))['v'])
-C=347.4;RHO=1.177*(343/347.4)**2;NU=1.57e-5*1.04*MPV[6]**2;GA=1.403;SPR=np.sqrt(.708);ZC=RHO*C/(np.pi*.0085**2)
+C=347.4;RHO=1.177*(343/347.4)**2;NU=1.57e-5*1.04*MPV[6]**2*float(os.environ.get('FF_NU','1'));GA=1.403;SPR=np.sqrt(.708);ZC=RHO*C/(np.pi*.0085**2)
 CK=np.array([0.,.4,.6,.744]);CF=np.array([1.,1.,.95,.75])
 @njit(cache=True)
 def mass(r,R):

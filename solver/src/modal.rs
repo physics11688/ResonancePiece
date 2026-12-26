@@ -189,7 +189,7 @@ pub fn run(args:&[String])->Result<()>{
     }
 }
 fn check(pressure:f64,hz:f64,duration:f64,dt:f64)->Result<()>{
-    if !pressure.is_finite()||!(0.0..=20_000.).contains(&pressure)||!hz.is_finite()||!(50.0..=2000.).contains(&hz)||
+    if !pressure.is_finite()||!(0.0..=20_000.).contains(&pressure)||!hz.is_finite()||!(25.0..=2000.).contains(&hz)||
         !(0.001..=20.).contains(&duration)||!(1e-7..=1e-4).contains(&dt){return Err("invalid modal configuration".into())}
     Ok(())
 }

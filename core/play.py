@@ -4,7 +4,7 @@ mouth pressure that sounds, attack time, then a held note at the centre -> spect
 import sys,json,os,subprocess,wave,numpy as np,model as M,ff
 from scipy.signal import resample_poly
 tm=ff.FM.tm;tm.C,tm.RHO=ff.C,ff.RHO
-load=M.load
+load=M.load;W0,DW=60.,30.;WM=200.      # start grid of the pole search, Hz (trombone: finer)
 def f0(x):
     y=x[len(x)//2:len(x)//2+7200];y=y-y.mean();ac=np.correlate(y,y,'full')[len(y)-1:];l=32+np.argmax(ac[32:600]);a,b,c=ac[l-1:l+2];return 48000/(l+.5*(a-c)/(a-2*b+c))
 def modes0(f,Z,H,r,l,R,path,fm):
@@ -33,9 +33,9 @@ def _modes(f,Z,H,r,l,R,path,fm,cut,relax=False):
     of broad high poles and a resistance (NNLS), so the played instrument can never supply energy."""
     from scipy.optimize import nnls
     g=[]
-    for w0,q in [(v,.03) for v in np.arange(60.,fm+300,30.)]+[(v,q) for q in (.1,.2,.35,.5) for v in np.arange(400.,fm,150.)]:   # also broad modes
+    for w0,q in [(v,.03) for v in np.arange(W0,fm+300,DW)]+[(v,q) for q in (.1,.2,.35,.5) for v in np.arange(400.,fm,150.)]:   # also broad modes
         w=ff.pole(2*np.pi*w0*(1+q*1j),r,l,R)
-        if not(0<w.imag<.8*w.real and 200<w.real<2*np.pi*fm) or any(abs(w-v)<1e-3*abs(v) for v in g):continue
+        if not(0<w.imag<.8*w.real and WM<w.real<2*np.pi*fm) or any(abs(w-v)<1e-3*abs(v) for v in g):continue
         if abs(ff.pole(w,r,l,R)-w)<1e-7*abs(w):g.append(w)
     g=np.array(sorted(g,key=lambda w:w.real));P=[];Rz=[];Rh=[]
     for w in g:

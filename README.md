@@ -39,6 +39,9 @@
 | solver | 演奏の計算（Rust、TrumpetForgeから写したもの） |
 | archive | 使わなくなった試作形 |
 
+## トロンボーン版（開発中）
+[trombone/README_ja.md](trombone/README_ja.md): 同じ音量を少ない息で鳴らすマウスピース。
+
 ## 使い方
 ```
 pip install -r requirements.txt
