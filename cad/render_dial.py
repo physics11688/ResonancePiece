@@ -16,7 +16,7 @@ def shot(parts,cut=False,scale=22,cz=42.5,az=30):
     cam.SetFocalPoint(0,0,cz);cam.SetPosition(0 if cut else 60,-200*np.cos(t),cz-200*np.sin(t));cam.SetViewUp(1,0,0);cam.SetParallelScale(scale);ren.ResetCameraClippingRange();w.Render()
     g=vtk.vtkWindowToImageFilter();g.SetInput(w);g.ReadFrontBufferOff();g.Update();i=g.GetOutput();d=i.GetDimensions();return Image.fromarray(vtk_to_numpy(i.GetPointData().GetScalars()).reshape(d[1],d[0],-1)[::-1,:,:3].copy())
 B,Q,Y,N=(.36,.55,.78),(.88,.55,.28),(.95,.85,.25),(.45,.68,.42)
-STEP=[90,0,-90,180];N5=G.NAME in('N5','N6','N7');WIN=[8.05,10.7,16.1] if G.NAME=='N7' else [7.,9.35,14.] if G.NAME=='N6' else [14.,20.4,28.] if N5 else [12.05,18.1,24.1];rb,ra,ri,ro=(G.R1+1.4,6.15,6.95,8.7) if N5 else (6.05,6.7,7.3,8.9)
+STEP=[90,0,-90,180];WN8=6*G.MU*np.log((G.R1+1.4)/G.R1)/(np.pi*(.15e-3)**3)*360;N5=G.NAME in('N5','N6','N7','N8');WIN=[WN8*v for v in(1/1.3e8,1/9e7,1/6.3e7)] if G.NAME=='N8' else [8.05,10.7,16.1] if G.NAME=='N7' else [7.,9.35,14.] if G.NAME=='N6' else [14.,20.4,28.] if N5 else [12.05,18.1,24.1];rb,ra,ri,ro=(G.R1+1.4,6.15,6.95,8.7) if N5 else (6.05,6.7,7.3,8.9)
 def face():                           # the four positions, plan view of the joint to scale
     im=Image.new('RGB',(W,560),'white');d=ImageDraw.Draw(im);k=17
     for n,name in enumerate(('0 閉じる','1 少し軽い','2 軽い','3 一番軽い')):

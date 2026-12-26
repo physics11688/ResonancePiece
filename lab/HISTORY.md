@@ -99,11 +99,11 @@ The generic cup used so far holds 1.6 mL, too much for a 1-1/2C (estimate 1.3, f
 `mopt.py W0 base=bach15 kind=damp cup=0 fine=1 vd=2 lo=5 wp=2 wr=.5 pr=20 tol=.3 t5=.3 ang=6 wa=3 sh=-6 pos=59 lmax=0 rs=5e7 rmin=4e7 t6=.5 t8=.5` (= N5.json). Heavy notes came from lost residue on partials 6 and 8, now a constraint. Chamber position 49-65 mm hardly matters (W1-W8).
 As built (`MP=N5 RS5=8e7|5.5e7|4e7 H=0.15`), failing notes vs bach15, lips B/A/H: step 1 0/1/2, step 2 0/0/3, step 3 0/3/3; open partial 3 R 0.69-0.84; level -0.4 to -1.3 dB; open 8th -44/-41/-37 c (bach15 -51). Cup volume 1.2 or 1.4 mL in both (step 2, lip B): 0 and 1 failing. Not run: shut position, other horns.
 
-## N6: no note heavier than the reference (current recommendation, ../design/N6/)
+## N6: no note heavier than the reference (superseded by N8, ../design/N6/)
 User requirement: added resistance is not acceptable on any note. N5 had single notes up to +21 % (partials 6, 8). Opening the throat to 4.2 mm (radius 2.1 to z=22, fading out at 45) and narrower windows (`MP=N6`, RS5 1.6e8/1.2e8/8e7) removes them: `whole.py bach15_t21 N5pB_h150_shut21 N6pB_h150_s1 N5pB_h150_r12t21 N5pB_h150_s1t21` = reference bored out, steps 0-3. No note above +5 % on the mean of three lips.
 Scatter: a 0.2 % bore change of the reference moves one note by 12 % (`quick.py bach15_n1 bach15_n2`), so single-note differences near 10 % are not resolved. RS5 5.5e7 with the 4.2 mm throat still gives single notes up to 1.33 (`quick.py N5pB_h150_t210`): do not make the windows deeper. Endurance and air use are not modelled.
 
-## N7: attack of the 8th restored (current recommendation, ../design/N7/)
+## N7: attack of the 8th restored (superseded by N8; parts only in git history)
 Two open points of N6 were re-measured with a finer test (`slot.py`, `runslot.sh`: 300 lip steps instead of 60, attack over one period without the 2 ms steps, column `attack_fine_s`). Scatter from a 0.2 % bore change of the reference: attack 1 %, width of a single note up to 10 %.
 - **Slot width** of N6 was mostly the coarse lip grid (one step = about 20 cents): the mean over notes equals the reference; worst notes 0.81-0.86, largely fingering 123, partial 8.
 - **Attack** of N6 was real and larger than reported: open 8th, lip H, 1.27 / 1.21 / 1.20 / 1.17 (steps 0-3), mean over fingerings 1.09-1.10. Cause: the throat was bored to 4.2 mm after optimisation, costing 0.6-1.5 dB of residue on the 8th; the bored-out reference does the same (1.18).
@@ -112,3 +112,11 @@ Two open points of N6 were re-measured with a finer test (`slot.py`, `runslot.sh
 - Price: F4 relief at step 3 falls from about 25 % to 18 %, and the open 8th is back at -50 c (N6 -37, reference -51).
 - Cup volume 1.2 / 1.4 mL in both (step 3, partials 3, 4, 6, 8): no note above +5 % on the mean, attack of the 8th at most 1.02. Not run: window deeper than 0.15 mm, other horns.
 - Chamber position at equal relief of the open 3rd partial (linear, open horn): at 45-70 mm the 8th keeps its peak and residue; in the cup (4-8 mm) it loses 3 dB of peak and 0.5-0.6 dB of residue; 0.3 mL in the cup cannot give the relief, costs 4 dB on the 8th and 25 c of pitch.
+
+## N8: attack, F4 relief and pitch of the 8th together (current recommendation, ../design/N8/)
+N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the pitch of the 8th); sweep Z1-Z8 over throat (4.0-4.7 mm), chamber volume, length and window strength at 5e7. Screening (partials 3, 4, 6, 8, three lips): Z8 (4.0 mm), Z4 and Z5 (looser walls, longer) have heavier notes (up to +10 % on the lip mean) or a slower 8th; Z1 (4.4 mm) one note at +6 %; Z7 (4.7 mm) none.
+- N8.json = Z7: `mopt.py Z7 base=bach15 kind=damp cup=0 fine=1 vd=2 lo=6 wp=2 wr=.2 pr=20 ang=6 wa=3 sh=-10 pos=59 lmax=0 rs=6e7 rmin=5e7 p0=N5 tol=0 t5=.5 t6=1 t8=.7 thr=2.35 w8=6`. Windows RS5 1.3e8 / 9e7 / 6.3e7.
+- Step 3, lips B/A/H: open F4 R 0.72/0.72/0.74; every note lighter than the reference on the mean of the partials tested in detail, none above +5 % of 42; attack worst 1.05 of all notes; open 8th -40 c (N6 -37, reference -51); threshold +50 Pa at most.
+- Steps 0-2 keep a slower open 8th with lip H only: 1.15 / 1.10 / 1.08.
+- Cup 1.2 / 1.4 mL in both (step 3): no note heavier on the lip mean, single worst 1.15, attack of the 8th at most 1.05.
+- Open question: a 4.7 mm throat uses more air; endurance and flow separation are not modelled. Not run: windows deeper than 0.15 mm, other horns.
