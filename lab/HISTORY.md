@@ -164,3 +164,31 @@ The user heard the 8th of N8 as reluctant in the rendered tune: in that sound it
 - Pitch of the 8th against attack: same line as before; a better 8th in both was not found.
 - Only the V designs are kept; part of their screening results is in commit 9ea5aac.
 - The user compared the rendered 8th (reference, N8, N9) and found N9 improved; N9 is the current design.
+
+## Better than ordinary, not only differently balanced? Pitch as the goal: abandoned
+The user's objection: N9 is another balance, not a better mouthpiece. First try: correct the pitch of the partials with the inner shape (screening not kept in this folder).
+- At no loss of peak height the gain is about 2 c in the middle register and 5 c on the 8th.
+- Full correction costs about 7 dB of the peaks, attack up to 2.8 times slower, resistance of the 6th up to 2.4 times. A trade again.
+
+## Rim and flexibility in the literature
+- Rim: no controlled comparison of rim shapes was found. A rim raised at the sides is already patented (JP4837008, text without data); the Wedge (US7893333) does the opposite. Pressure film on horn players showed more load on the lower lip (review in J. Acoust. Soc. Jpn. 67(9), 415-420, 2011); 31 trombonists showed all types, unrelated to skill (Forum Acusticum 2025, 000336).
+- Lip slurs: Logie (thesis, Edinburgh 2012, two players, mostly horn): 70-100 ms for upward slurs in the low register; the character follows the player, not the horn. No study found that varies cup, throat or backbore and measures slurs.
+- "Flexibility" in the Vienna blind tests means bending pitch and timbre, not slurring (search summary only).
+- Norman et al. (ISMA 2010): two old horns with equal Q but different ease of bending; the authors suspect the resonance near the 2nd harmonic. This is what the next section tests.
+
+## Does the resonance one octave up set how far a note can be bent? (flex/, computed): no lever, abandoned
+Measure: `run` of slot.py, the pitch range over the longest unbroken row of lip settings.
+1. One resonance changed at a time (`flex/surg.py`, bach15, open, three lips). Octave resonance x0.5 / x1.5: partial 3 x0.67 / x1.33 (mean of lips), partials 5 and 6 within a few per cent, partials 2 and 4 mixed. The note's own peak x0.7 / x1.4: x0.88 / x1.14 over all partials.
+2. Ordinary shapes (`flex/shapes.py`, 42 notes, lips B and H):
+
+| shape | all notes | partials 2 3 4 5 6 8 |
+|---|---|---|
+| cup 1.2 mL | 0.98 | 1.00 0.97 0.94 0.97 1.01 0.99 |
+| cup 1.4 mL | 1.02 | 1.01 1.04 1.06 1.02 1.01 0.98 |
+| throat 4.0 mm | 1.00 | 1.03 1.01 1.00 1.00 0.99 0.99 |
+| backbore up to 10 % wider | 0.98 | 1.06 1.00 0.92 0.96 0.98 0.99 |
+
+- Scatter of one note from a 0.2 % bore change: 1-3 %. Over these shapes a stronger octave resonance goes with a slightly narrower range on partials 4 and 5 (correlation about -0.8), the opposite of the idea. N9 step 2: 0.98-1.08.
+- **Fault in the measure:** slot.py and ptest.py keep only pitches within 150 c of the resonance. For the 8th, 71 % of the reference cases lie within 15 c of that 300 c limit, so every earlier statement that the slot width of the 8th is unchanged is not supported. The other partials are not at the limit.
+
+Conclusion: with the present model and literature no inner shape is expected to be better than an ordinary mouthpiece in everything. N9 stays as an option with a lighter middle register that needs more air.
