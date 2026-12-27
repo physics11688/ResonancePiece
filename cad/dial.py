@@ -1,5 +1,5 @@
 """Dial version of N3: front, rear, captive ring nut. The rear face has three shallow windows (narrow, middle, wide) open to the bore; the front has one deep notch open to the
-chamber. Turning the rear in 90 deg steps puts window 0 (none), 1, 2 or 3 under the notch. Four keys fix the steps. MP=N8 python3 dial.py OUTDIR (N8: current shape, N9: faster 8th, N7, N6, N5, N3: earlier)
+chamber. Turning the rear in 90 deg steps puts window 0 (none), 1, 2 or 3 under the notch. Four keys fix the steps. MP=N9 python3 dial.py OUTDIR (N9: current shape, N8, N7, N6, N5, N3: earlier)
 SLIM=1 (default): the chamber follows the bore, 27 mm across; SLIM=0: first version with a plain ring chamber, 33 mm
 CUP=file.csv: rim and cup of a real mouthpiece, lines "depth_mm,radius_mm" from the outer edge of the rim over its highest point (depth 0) down to the throat
 (default: the 1-1/2C estimate of ../lab/cup15.py; CUP=old: the first generic cup, 1.6 mL, too large)"""

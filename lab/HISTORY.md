@@ -116,7 +116,7 @@ Two open points of N6 were re-measured with a finer test (`slot.py`, `runslot.sh
 - Cup volume 1.2 / 1.4 mL in both (step 3, partials 3, 4, 6, 8): no note above +5 % on the mean, attack of the 8th at most 1.02. Not run: window deeper than 0.15 mm, other horns.
 - Chamber position at equal relief of the open 3rd partial (linear, open horn): at 45-70 mm the 8th keeps its peak and residue; in the cup (4-8 mm) it loses 3 dB of peak and 0.5-0.6 dB of residue; 0.3 mL in the cup cannot give the relief, costs 4 dB on the 8th and 25 c of pitch.
 
-## N8: attack, F4 relief and pitch of the 8th together (current recommendation, ../design/N8/)
+## N8: attack, F4 relief and pitch of the 8th together (superseded by N9, ../design/N8/)
 N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the pitch of the 8th); sweep Z1-Z8 over throat (4.0-4.7 mm), chamber volume, length and window strength at 5e7. Screening (partials 3, 4, 6, 8, three lips): Z8 (4.0 mm), Z4 and Z5 (looser walls, longer) have heavier notes (up to +10 % on the lip mean) or a slower 8th; Z1 (4.4 mm) one note at +6 %; Z7 (4.7 mm) none.
 - N8.json = Z7: `mopt.py Z7 base=bach15 kind=damp cup=0 fine=1 vd=2 lo=6 wp=2 wr=.2 pr=20 ang=6 wa=3 sh=-10 pos=59 lmax=0 rs=6e7 rmin=5e7 p0=N5 tol=0 t5=.5 t6=1 t8=.7 thr=2.35 w8=6`. Windows RS5 1.3e8 / 9e7 / 6.3e7.
 - Step 3, lips B/A/H: open F4 R 0.72/0.72/0.74; every note lighter than the reference on the mean of the partials tested in detail, none above +5 % of 42; attack worst 1.05 of all notes; open 8th -40 c (N6 -37, reference -51); threshold +50 Pa at most.
@@ -163,3 +163,4 @@ The user heard the 8th of N8 as reluctant in the rendered tune: in that sound it
 - Three lips, steps 0-3: no note above +5 % on the lip mean; attack of the 8th 0.96-1.01, worst of the usual fingerings 1.04; the tune: 45 ms at 90 dB. Price: the 8th is back at the reference pitch (-3 to +3 c, N8 +7 to +14), relief a little smaller step for step (step 2 = N8 step 1), air +3/+12/+15/+20 %.
 - Pitch of the 8th against attack: same line as before; a better 8th in both was not found.
 - Only the V designs are kept; part of their screening results is in commit 9ea5aac.
+- The user compared the rendered 8th (reference, N8, N9) and found N9 improved; N9 is the current design.
