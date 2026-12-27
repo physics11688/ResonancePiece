@@ -191,4 +191,15 @@ Measure: `run` of slot.py, the pitch range over the longest unbroken row of lip 
 - Scatter of one note from a 0.2 % bore change: 1-3 %. Over these shapes a stronger octave resonance goes with a slightly narrower range on partials 4 and 5 (correlation about -0.8), the opposite of the idea. N9 step 2: 0.98-1.08.
 - **Fault in the measure:** slot.py and ptest.py keep only pitches within 150 c of the resonance. For the 8th, 71 % of the reference cases lie within 15 c of that 300 c limit, so every earlier statement that the slot width of the 8th is unchanged is not supported. The other partials are not at the limit.
 
-Conclusion: with the present model and literature no inner shape is expected to be better than an ordinary mouthpiece in everything. N9 stays as an option with a lighter middle register that needs more air.
+Conclusion (superseded by the next section): with the present model and literature no inner shape is expected to be better than an ordinary mouthpiece in everything. N9 stays as an option with a lighter middle register that needs more air.
+
+## N10: the measure corrected, the backbore set free (backbore/)
+The user's objection: R = pressure / flow rewards a design that wastes air. New measure: air work (flow x pressure) at equal loudness, 85/90/95 dB, against bach15. N9 step 2: 1.20 / 1.22 / 1.21 (lips B/A/H, open and 12), so the "lighter" N9 costs a fifth more work.
+- **Lossless resonators:** 20 designs with one or two on Q1 (0.94-0.98) never beat Q1 (0.93), and they spoil a better backbore. Up to three, with place, neck and tuning free, moved a chosen partial by 0.1 dB or 4 c at most when the others were held within 0.5 dB / 5 c. About 1000 trials per goal: not a proof.
+- **Backbore:** 65 free shapes from Q1, scored with lip B, gave c08 (0.90), but its 8th (+7 c) is 7 % (worst 11 %) slower with lip H. New limits: 8th-4th at most +3 c, onset of the 6th at least -0.6 dB. Then 35 designs with all three lips, a Gaussian-process prediction per note, 8 of the predicted designs computed: N10. The gain has levelled off (0.93 mean of lips, open and 12).
+- **Exit step to the leadpipe:** 3-4 % in the exit radius changes 0.1 %.
+- **Lip off its best tuning by up to 60 c (lipc.py, lip B):** Q1 0.93, c08 0.92, Schilke 16C4 0.91 with one note at 1.33. Not run for N10.
+- **N10, 42 notes, air.py:** mean 0.94 / 0.94 / 0.96, heaviest note 0.98 / 0.99 / 0.99. Attack of the 8th 1.00 / 1.01 / 1.03, worst 1.06; 6th 1.01 / 1.00 / 1.03.
+- **Frost's other 11 measured backbores (3.66 mm, same cup, open and 12):** none has every note below 1. Schilke 16C4 has the best mean (0.93 / 0.92 / 0.95) but notes up to 1.12, and its 8th is +21 c.
+- **Bore error:** radius -0.05 mm: heaviest note 0.98 / 1.00 / 0.98. Radius +0.05 mm: 0.95 / 1.02 / 1.05.
+- **Not known:** whether a player feels 4-6 %; loud playing with wave steepening; other cups and horns. AR Resonance and Shires shapes are not published, so they were not compared.
