@@ -211,3 +211,20 @@ Q1, the start of the N10 search, uses the 1.2 mL cup. To 14 mm depth: bach15 1.3
 - Search again with the reference cup (three rounds, about 40 designs): identical cup 0.98; cup shape free at the same volume (-0.02 mL) 0.965 on open and 12 (svA01), but 0.97 / 0.97 / 0.99 on 42 notes with notes up to 1.04 / 1.09 / 1.01. Score noise about 1-2 % per note.
 - A first repeat of this search used a wrong volume integral (cup 0.045 mL too large) and found no gain; those designs are the rv* entries of s3_*.json.
 - Lesson: air work at equal loudness alone also favours small cups. Tone must enter the measure, or the cup volume must be held.
+
+## The lip in the centre, cup fixed (soft/)
+Measure (`soft/sf.py`): air work at 90 dB averaged over lip tunings +-90 c around the best one (Hann window; a tuning that does not sound counts 3 times the best). Cup identical to bach15; tone limit = mic pressure per lip flow at the harmonics below 3 kHz, linear model. Noise about 1 % on the mean, 3-5 % on one note with lip B.
+48 designs, three lips, open and 12, limits: 8th-4th at most +3 c, onset of the 6th -0.6 dB, tone 1 dB. Lips B/A/H:
+
+| | soft work | 8th-4th | tone, dB | attack of the 8th, mean, lips B / H |
+|---|---|---|---|---|
+| g341, limit +3 c | 0.96 / 0.98 / 0.98 | +3 c | 0.3 | 1.00 / 1.02 |
+| p0720, limit +7 c | 0.94 / 0.95 / 0.96 | +7 c | 0.7 | 0.99 / 1.06 |
+| Bach 7C backbore (Frost) | 0.95 / 0.97 / 0.96 | +7 c | 0.9 | 1.00 / 1.06 |
+| Bach 117 | 0.92 / 0.96 / 0.95 | +11 c | 1.2 | 1.01 / 1.11 |
+| Schilke 16C4 | 0.88 / 0.91 / 0.92 | +21 c | 1.7 | 1.04 / 1.23 |
+
+- g341 on all 42 notes: 0.972 / 0.976 / 0.980, no note above +1 %. The first shape here that is nowhere clearly heavier with an equal cup, but the gain is 2-3 %.
+- Every good design sits on the +3 c limit. Ease away from the best tuning, width of the octave and attack (lip H) move together; the free shape beats an existing backbore of the same attack by about 1 % only.
+- Runs with the limits set to +11 and +21 c returned nearly the p0720 shape (one short start each, and the worst-note penalty holds it back): the wide end of the trade was not searched.
+- Not varied: cup shape at equal volume, total length (87.3 mm). Bore error of g341 not tested.
