@@ -193,7 +193,7 @@ Measure: `run` of slot.py, the pitch range over the longest unbroken row of lip 
 
 Conclusion (superseded by the next section): with the present model and literature no inner shape is expected to be better than an ordinary mouthpiece in everything. N9 stays as an option with a lighter middle register that needs more air.
 
-## N10: the measure corrected, the backbore set free (backbore/)
+## N10: the measure corrected, the backbore set free (backbore/) - comparison unfair, see the next section
 The user's objection: R = pressure / flow rewards a design that wastes air. New measure: air work (flow x pressure) at equal loudness, 85/90/95 dB, against bach15. N9 step 2: 1.20 / 1.22 / 1.21 (lips B/A/H, open and 12), so the "lighter" N9 costs a fifth more work.
 - **Lossless resonators:** 20 designs with one or two on Q1 (0.94-0.98) never beat Q1 (0.93), and they spoil a better backbore. Up to three, with place, neck and tuning free, moved a chosen partial by 0.1 dB or 4 c at most when the others were held within 0.5 dB / 5 c. About 1000 trials per goal: not a proof.
 - **Backbore:** 65 free shapes from Q1, scored with lip B, gave c08 (0.90), but its 8th (+7 c) is 7 % (worst 11 %) slower with lip H. New limits: 8th-4th at most +3 c, onset of the 6th at least -0.6 dB. Then 35 designs with all three lips, a Gaussian-process prediction per note, 8 of the predicted designs computed: N10. The gain has levelled off (0.93 mean of lips, open and 12).
@@ -203,3 +203,11 @@ The user's objection: R = pressure / flow rewards a design that wastes air. New 
 - **Frost's other 11 measured backbores (3.66 mm, same cup, open and 12):** none has every note below 1. Schilke 16C4 has the best mean (0.93 / 0.92 / 0.95) but notes up to 1.12, and its 8th is +21 c.
 - **Bore error:** radius -0.05 mm: heaviest note 0.98 / 1.00 / 0.98. Radius +0.05 mm: 0.95 / 1.02 / 1.05.
 - **Not known:** whether a player feels 4-6 %; loud playing with wave steepening; other cups and horns. AR Resonance and Shires shapes are not published, so they were not compared.
+
+## Correction: N10 had a smaller cup than its reference
+Q1, the start of the N10 search, uses the 1.2 mL cup. To 14 mm depth: bach15 1.306 mL, Q1 and N10 1.216 mL. The statement "same cup" was wrong, and the comparison with Frost's backbores (1.3 mL cup) was unfair too.
+- 42 notes, lips B/A/H, against bach15: bach15 with the 1.2 mL cup (bach15_v12) 0.95 / 0.96 / 0.96; N10 0.94 / 0.94 / 0.96. N10 against bach15_v12: 0.98 / 0.98 / 1.00, heaviest note 1.03 / 1.04 / 1.04.
+- Cup, throat and backbore free, cup volume -0.1 mL more (rq401, 1.12 mL): 0.90 / 0.91 / 0.93. Open and 12: its cup with the reference backbore 0.907, its backbore with the reference cup 0.978. The cup does most of it, and it always ran to the smallest volume allowed.
+- Search again with the reference cup (three rounds, about 40 designs): identical cup 0.98; cup shape free at the same volume (-0.02 mL) 0.965 on open and 12 (svA01), but 0.97 / 0.97 / 0.99 on 42 notes with notes up to 1.04 / 1.09 / 1.01. Score noise about 1-2 % per note.
+- A first repeat of this search used a wrong volume integral (cup 0.045 mL too large) and found no gain; those designs are the rv* entries of s3_*.json.
+- Lesson: air work at equal loudness alone also favours small cups. Tone must enter the measure, or the cup volume must be held.
