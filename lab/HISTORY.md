@@ -124,7 +124,7 @@ N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the
 - Cup 1.2 / 1.4 mL in both (step 3): no note heavier on the lip mean, single worst 1.15, attack of the 8th at most 1.05.
 - Air at equal loudness (`air.py`, lip B, steps 0-3): flow x1.02 / 1.12 / 1.16 / 1.21, open F4 x1.05 / 1.39 / 1.47 / 1.67 with pressure x1.01 / 0.91 / 0.92 / 0.88. The chamber costs the air, not the 4.7 mm throat. Lips A and H not run.
 - Endurance and flow separation are not modelled. Not run: windows deeper than 0.15 mm, other horns.
-- Balance (`balance.py`, usual fingerings, mean of three lips): semitone steps of R are no rougher than the reference (rms 9.3-10.2 % against 10.7 %), but the relief is in the low and middle register only. R of partials 6, 8 over partials 3, 4: reference 0.69, N8 steps 0-3 0.65 / 0.76 / 0.81 / 0.87, N6 step 3 0.87. Step 2 is therefore the recommended everyday setting.
+- Balance (`balance.py`, usual fingerings, mean of three lips): semitone steps of R are no rougher than the reference (rms 9.3-10.2 % against 10.7 %), but the relief is in the low and middle register only. R of partials 6, 8 over partials 3, 4: reference 0.69, N8 steps 0-3 0.65 / 0.76 / 0.81 / 0.87, N6 step 3 0.87. Step 2 was therefore the recommended everyday setting (now step 1, see the scorecard at the end).
 
 ## Less pressure AND less air at equal loudness, no chamber: Q1, Q2 (computed, not adopted)
 `airopt.py`: fast air test (fingerings 0 and 12) used directly as the objective; 88 random backbores on the 1.2 mL cup, quadratic fit (leave-one-out rms about 1 %), optimum under limits on residue and pitch, then all 42 notes x 3 lips. Two levers, both small: a wider backbore lowers the pressure, a shallower cup (1.3 -> 1.2 mL) lowers the flow by about 5 % (lip B).
@@ -140,3 +140,13 @@ N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the
 
 - Without a chamber the attack of the open 8th (lip H) follows its pitch against the 4th, not its residue: +3 c no delay, +6 c 1.11, +10 c 1.16, +14 c 1.21, +24 c 1.33; the shut N7 (-2 c, 0.99) and N8 (+7 c, 1.15) lie on the same line. Better pitch of the 8th and a fast attack are therefore opposed unless the chamber damps the octave below.
 - Conclusion: the inner shape of the mouthpiece can save only about 4-6 % of air power with the attack kept. Not worth a part. N8 remains; its dial covers the two kinds of ease separately (shut: air as the reference; steps 1-3: less pressure, more air).
+
+## Which is best balanced? scorecard.py (mean of three lips, against bach15)
+| | air | pressure | F4 air / pressure | worst note, air power | registers (1 = as reference) | attack mean / worst, usual fingerings | slot, worst partial | open 8th |
+|---|---|---|---|---|---|---|---|---|
+| Q1 | 0.97 | 0.98 | 1.02 / 0.93 | 1.02 | 0.98 | 1.01 / 1.04 | 0.89 | +3 c |
+| Q2 | 0.98 | 0.93 | 1.07 / 0.86 | 0.99 | 1.00 | 1.07 / 1.33 | 0.86 | +24 c |
+| N7 0 / 1 / 2 / 3 | 1.02 / 1.10 / 1.12 / 1.16 | 1.01 / 1.02 / 1.03 / 1.05 | 1.00-1.49 / 1.06-0.94 | 1.12 / 1.24 / 1.29 / 1.42 | 1.01 / 0.94 / 0.91 / 0.87 | 0.99 / 1.03-1.04 | 0.97-1.00 | -2 to +2 c |
+| N8 0 / 1 / 2 / 3 | 1.02 / 1.12 / 1.16 / 1.22 | 0.99 / 1.01 / 1.02 / 1.03 | 1.01, 1.35, 1.48, 1.64 / 1.04, 0.95, 0.93, 0.90 | 1.05 / 1.28 / 1.39 / 1.51 | 1.00 / 0.90 / 0.87 / 0.84 | 1.02, 1.02, 1.01, 1.01 / 1.15, 1.10, 1.08, 1.05 | 0.97-0.99 | +7 / +9 / +11 / +14 c |
+
+Nothing beats the reference everywhere. N8 is kept because step 0 is close to the reference on every count and the other steps add relief; step 1 is the everyday setting: most of the F4 relief of step 2 (R -17 % against -21 %) for less air and less tilt. Registers here = air power of partials 6, 8 over 3, 4 at equal loudness.
