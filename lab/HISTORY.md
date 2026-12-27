@@ -150,3 +150,8 @@ N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the
 | N8 0 / 1 / 2 / 3 | 1.02 / 1.12 / 1.16 / 1.22 | 0.99 / 1.01 / 1.02 / 1.03 | 1.01, 1.35, 1.48, 1.64 / 1.04, 0.95, 0.93, 0.90 | 1.05 / 1.28 / 1.39 / 1.51 | 1.00 / 0.90 / 0.87 / 0.84 | 1.02, 1.02, 1.01, 1.01 / 1.15, 1.10, 1.08, 1.05 | 0.97-0.99 | +7 / +9 / +11 / +14 c |
 
 Nothing beats the reference everywhere. N8 is kept because step 0 is close to the reference on every count and the other steps add relief; step 1 is the everyday setting: most of the F4 relief of step 2 (R -17 % against -21 %) for less air and less tilt. Registers here = air power of partials 6, 8 over 3, 4 at equal loudness.
+
+## Sound: a tune on the computed trumpet (sound.py; lip B, 1 m, every note at 90 dB, against bach15)
+N8 step 1 on refT2, spectral centroid by note: open 2/3/4/5/6/8 x1.40/1.19/1.10/1.12/0.99/0.97, 1/3 x1.17, 12/3 x1.21, 13/3 x1.04 (mean x1.12): low and middle register brighter,
+high register unchanged. The first three harmonics stay within 2 dB; the change is in the upper ones. A 0.2 % change of the bore gives x1.00, below 0.5 dB. At equal mouth pressure the tune is 0.2 dB louder.
+Not in the model: steepening of the wave in the tube (the brass sound of loud playing), room, player. No listening test.
