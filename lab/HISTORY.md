@@ -126,10 +126,10 @@ N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the
 - Endurance and flow separation are not modelled. Not run: windows deeper than 0.15 mm, other horns.
 - Balance (`balance.py`, usual fingerings, mean of three lips): semitone steps of R are no rougher than the reference (rms 9.3-10.2 % against 10.7 %), but the relief is in the low and middle register only. R of partials 6, 8 over partials 3, 4: reference 0.69, N8 steps 0-3 0.65 / 0.76 / 0.81 / 0.87, N6 step 3 0.87. Step 2 is therefore the recommended everyday setting.
 
-## Less pressure AND less air at equal loudness, no chamber: E1, E2 (computed, not adopted)
+## Less pressure AND less air at equal loudness, no chamber: Q1, Q2 (computed, not adopted)
 `airopt.py`: fast air test (fingerings 0 and 12) used directly as the objective; 88 random backbores on the 1.2 mL cup, quadratic fit (leave-one-out rms about 1 %), optimum under limits on residue and pitch, then all 42 notes x 3 lips. Two levers, both small: a wider backbore lowers the pressure, a shallower cup (1.3 -> 1.2 mL) lowers the flow by about 5 % (lip B).
 
-| against bach15, lip B / A / H | E1 (attack kept) | E2 (widest useful) |
+| against bach15, lip B / A / H | Q1 (attack kept) | Q2 (widest useful) |
 |---|---|---|
 | air at equal loudness | 0.97 / 0.96 / 0.99 | 0.97 / 0.97 / 1.01 |
 | mouth pressure | 0.98 / 0.99 / 0.97 | 0.93 / 0.94 / 0.94 |
