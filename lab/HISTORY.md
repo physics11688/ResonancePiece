@@ -228,3 +228,21 @@ Measure (`soft/sf.py`): air work at 90 dB averaged over lip tunings +-90 c aroun
 - Every good design sits on the +3 c limit. Ease away from the best tuning, width of the octave and attack (lip H) move together; the free shape beats an existing backbore of the same attack by about 1 % only.
 - Runs with the limits set to +11 and +21 c returned nearly the p0720 shape (one short start each, and the worst-note penalty holds it back): the wide end of the trade was not searched.
 - Not varied: cup shape at equal volume, total length (87.3 mm). Bore error of g341 not tested.
+
+## Same note, same loudness (soft/pm.py): correction after an outside review (docs/review-2026-12-27.md on main)
+The review is right on two faults of air.py and soft/sf.py: the lip tuning is chosen free, so the designs may sound at different pitches, and averaging over 85/90/95 dB hides single conditions. Its numbers for Q1 and N9 were repeated and agree.
+Test: open, 2, 12, partials 2-6 and 8, three levels; each design gets its own tuning slide (partials 3 and 4 in tune), then every note is lipped to equal temperament. Air work against bach15, lips B/A/H; conditions above +5 %; conditions that can be played in tune (reference 54/48/52 of 54):
+
+| | air work | above +5 % | playable in tune |
+|---|---|---|---|
+| bore error of 0.2 % (noise) | 1.00 / 1.00 / 1.00 | 0 / 0 / 0 | 54 / 48 / 52 |
+| g341 | 0.98 / 0.99 / 0.98 | 2 / 2 / 0 | 53 / 46 / 52 |
+| bach15 with the 1.2 mL cup | 0.97 / 0.97 / 0.95 | 1 / 1 / 0 | 54 / 46 / 53 |
+| Q1 (1.2 mL cup) | 0.95 / 0.96 / 0.95 | 0 / 0 / 0 | 51 / 45 / 52 |
+| Schilke 16C4 | 0.96 / 0.98 / 0.96 | 2 / 4 / 5 | 49 / 39 / 51 |
+| N9 shut | 1.03 / 1.04 / 1.03 | 12 / 7 / 9 | 54 / 47 / 53 |
+| N9 step 2 | 1.22 / 1.22 / 1.20 | 51 / 45 / 46 | 53 / 50 / 54 |
+
+- The gain of g341 falls to 1-2 %, worst condition 1.13. The statement "no note above +1 %" holds only at 90 dB with the lip tuning free.
+- The mean leaves out what cannot be played, so designs with fewer playable conditions look better than they are.
+- Noise of this measure is about 0.3 % on the mean: better than the free choice, and to be used from now on.
