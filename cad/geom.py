@@ -19,11 +19,12 @@ if NAME=='N3':   # shorter, smaller chamber (2 mL), gentler widening
     _b=np.array(json.load(open(os.path.dirname(os.path.abspath(__file__))+'/../lab/%s.json'%os.environ.get('N3SRC','N3')))['mp']['bore']);_b[-1,0]=LEN;ZJ=57.;R1=float(np.interp(ZJ,*_b.T))
     BORE=[tuple(q) for q in _b if q[0]<ZJ-.3]+[(ZJ,R1)]+[tuple(q) for q in _b if q[0]>ZJ+.3]
     RI,RO,ZD=6.5,10.,11.;RB,RF=13.2,17.2;VOL=np.pi*(RO**2-RI**2)*ZD*1e-3;FILMS={'0':0,'A':47,'B':float(os.environ.get('N3DEG','94')),'C':188}   # B = 4.0e7 Pa s/m3
-if NAME in('N5','N6','N7','N8'):   # N3 idea re-tuned on the 1-1/2C estimate and a measured Bach 10 backbore (N5.json); length 87.3; strength given directly as resistance RS5
-    _b=np.array(json.load(open(os.path.dirname(os.path.abspath(__file__))+('/../lab/%s.json'%os.environ.get('N7SRC',NAME) if NAME in('N7','N8') else '/../lab/N5.json')))['mp']['bore']);LEN=float(_b[-1,0]);ZJ=57.;R1=float(np.interp(ZJ,*_b.T))
+if NAME in('N5','N6','N7','N8','N9'):   # N3 idea re-tuned on the 1-1/2C estimate and a measured Bach 10 backbore (N5.json); length 87.3; strength given directly as resistance RS5
+    _b=np.array(json.load(open(os.path.dirname(os.path.abspath(__file__))+('/../lab/%s.json'%os.environ.get('N7SRC',NAME) if NAME in('N7','N8','N9') else '/../lab/N5.json')))['mp']['bore']);LEN=float(_b[-1,0]);ZJ=57.;R1=float(np.interp(ZJ,*_b.T))
     BORE=[tuple(q) for q in _b if q[0]<ZJ-.3]+[(ZJ,R1)]+[tuple(q) for q in _b if q[0]>ZJ+.3]
     RI,RO,ZD=6.5,10.,11.;VOL=np.pi*(RO**2-RI**2)*ZD*1e-3;RS5=float(os.environ.get('RS5','4e7'));Rs=lambda deg,h:RS5;FILMS={'0':0,'B':94}
 if NAME=='N6':   # N5 with the throat opened to 4.2 mm, fading out from 22 to 45 mm: no note heavier than the 1-1/2C reference
     BORE=[(z,r if z<8.5 else max(r,2.1) if z<=22 else r+.27*max(0.,(45-z)/23)) for z,r in BORE];RS5=float(os.environ.get('RS5','8e7'))
 if NAME=='N7':RS5=float(os.environ.get('RS5','8e7'))   # N6 re-optimised with the 4.2 mm throat already in the shape (lab/N7.json): attack of the 8th restored
+if NAME=='N9':RS5=float(os.environ.get('RS5','6.3e7'))   # N8 with the attack of the 8th restored, wall of the shank kept (lab/N9.json)
 if NAME=='N8':RS5=float(os.environ.get('RS5','6.3e7'))   # attack, F4 and the pitch of the 8th together: throat 4.7 mm, stronger windows (lab/N8.json)

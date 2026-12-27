@@ -116,7 +116,7 @@ Two open points of N6 were re-measured with a finer test (`slot.py`, `runslot.sh
 - Cup volume 1.2 / 1.4 mL in both (step 3, partials 3, 4, 6, 8): no note above +5 % on the mean, attack of the 8th at most 1.02. Not run: window deeper than 0.15 mm, other horns.
 - Chamber position at equal relief of the open 3rd partial (linear, open horn): at 45-70 mm the 8th keeps its peak and residue; in the cup (4-8 mm) it loses 3 dB of peak and 0.5-0.6 dB of residue; 0.3 mL in the cup cannot give the relief, costs 4 dB on the 8th and 25 c of pitch.
 
-## N8: attack, F4 relief and pitch of the 8th together (current recommendation, ../design/N8/)
+## N8: attack, F4 relief and pitch of the 8th together (superseded by N9, ../design/N8/)
 N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the pitch of the 8th); sweep Z1-Z8 over throat (4.0-4.7 mm), chamber volume, length and window strength at 5e7. Screening (partials 3, 4, 6, 8, three lips): Z8 (4.0 mm), Z4 and Z5 (looser walls, longer) have heavier notes (up to +10 % on the lip mean) or a slower 8th; Z1 (4.4 mm) one note at +6 %; Z7 (4.7 mm) none.
 - N8.json = Z7: `mopt.py Z7 base=bach15 kind=damp cup=0 fine=1 vd=2 lo=6 wp=2 wr=.2 pr=20 ang=6 wa=3 sh=-10 pos=59 lmax=0 rs=6e7 rmin=5e7 p0=N5 tol=0 t5=.5 t6=1 t8=.7 thr=2.35 w8=6`. Windows RS5 1.3e8 / 9e7 / 6.3e7.
 - Step 3, lips B/A/H: open F4 R 0.72/0.72/0.74; every note lighter than the reference on the mean of the partials tested in detail, none above +5 % of 42; attack worst 1.05 of all notes; open 8th -40 c (N6 -37, reference -51); threshold +50 Pa at most.
@@ -124,4 +124,43 @@ N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the
 - Cup 1.2 / 1.4 mL in both (step 3): no note heavier on the lip mean, single worst 1.15, attack of the 8th at most 1.05.
 - Air at equal loudness (`air.py`, lip B, steps 0-3): flow x1.02 / 1.12 / 1.16 / 1.21, open F4 x1.05 / 1.39 / 1.47 / 1.67 with pressure x1.01 / 0.91 / 0.92 / 0.88. The chamber costs the air, not the 4.7 mm throat. Lips A and H not run.
 - Endurance and flow separation are not modelled. Not run: windows deeper than 0.15 mm, other horns.
-- Balance (`balance.py`, usual fingerings, mean of three lips): semitone steps of R are no rougher than the reference (rms 9.3-10.2 % against 10.7 %), but the relief is in the low and middle register only. R of partials 6, 8 over partials 3, 4: reference 0.69, N8 steps 0-3 0.65 / 0.76 / 0.81 / 0.87, N6 step 3 0.87. Step 2 is therefore the recommended everyday setting.
+- Balance (`balance.py`, usual fingerings, mean of three lips): semitone steps of R are no rougher than the reference (rms 9.3-10.2 % against 10.7 %), but the relief is in the low and middle register only. R of partials 6, 8 over partials 3, 4: reference 0.69, N8 steps 0-3 0.65 / 0.76 / 0.81 / 0.87, N6 step 3 0.87. Step 2 was therefore the recommended everyday setting (now step 1, see the scorecard at the end).
+
+## Less pressure AND less air at equal loudness, no chamber: Q1, Q2 (computed, not adopted)
+`airopt.py`: fast air test (fingerings 0 and 12) used directly as the objective; 88 random backbores on the 1.2 mL cup, quadratic fit (leave-one-out rms about 1 %), optimum under limits on residue and pitch, then all 42 notes x 3 lips. Two levers, both small: a wider backbore lowers the pressure, a shallower cup (1.3 -> 1.2 mL) lowers the flow by about 5 % (lip B).
+
+| against bach15, lip B / A / H | Q1 (attack kept) | Q2 (widest useful) |
+|---|---|---|
+| air at equal loudness | 0.97 / 0.96 / 0.99 | 0.97 / 0.97 / 1.01 |
+| mouth pressure | 0.98 / 0.99 / 0.97 | 0.93 / 0.94 / 0.94 |
+| open F4 air, pressure | 1.01 / 1.01 / 1.04, 0.95 / 0.95 / 0.89 | 1.06 / 1.06 / 1.11, 0.87 / 0.87 / 0.83 |
+| attack of the 8th, mean (worst note) | 0.99 / 1.02 / 1.02 (1.05) | 1.05 / 1.17 / 1.24 (1.33) |
+| slot width, partial 4, mean | 0.89 | 0.86 |
+| open 8th (reference -51 c) | -51 c | -34 c |
+
+- Without a chamber the attack of the open 8th (lip H) follows its pitch against the 4th, not its residue: +3 c no delay, +6 c 1.11, +10 c 1.16, +14 c 1.21, +24 c 1.33; the shut N7 (-2 c, 0.99) and N8 (+7 c, 1.15) lie on the same line. Better pitch of the 8th and a fast attack are therefore opposed unless the chamber damps the octave below.
+- Conclusion: the inner shape of the mouthpiece can save only about 4-6 % of air power with the attack kept. Not worth a part. N8 remains; its dial covers the two kinds of ease separately (shut: air as the reference; steps 1-3: less pressure, more air).
+
+## Which is best balanced? scorecard.py (mean of three lips, against bach15)
+| | air | pressure | F4 air / pressure | worst note, air power | registers (1 = as reference) | attack mean / worst, usual fingerings | slot, worst partial | open 8th |
+|---|---|---|---|---|---|---|---|---|
+| Q1 | 0.97 | 0.98 | 1.02 / 0.93 | 1.02 | 0.98 | 1.01 / 1.04 | 0.89 | +3 c |
+| Q2 | 0.98 | 0.93 | 1.07 / 0.86 | 0.99 | 1.00 | 1.07 / 1.33 | 0.86 | +24 c |
+| N7 0 / 1 / 2 / 3 | 1.02 / 1.10 / 1.12 / 1.16 | 1.01 / 1.02 / 1.03 / 1.05 | 1.00-1.49 / 1.06-0.94 | 1.12 / 1.24 / 1.29 / 1.42 | 1.01 / 0.94 / 0.91 / 0.87 | 0.99 / 1.03-1.04 | 0.97-1.00 | -2 to +2 c |
+| N8 0 / 1 / 2 / 3 | 1.02 / 1.12 / 1.16 / 1.22 | 0.99 / 1.01 / 1.02 / 1.03 | 1.01, 1.35, 1.48, 1.64 / 1.04, 0.95, 0.93, 0.90 | 1.05 / 1.28 / 1.39 / 1.51 | 1.00 / 0.90 / 0.87 / 0.84 | 1.02, 1.02, 1.01, 1.01 / 1.15, 1.10, 1.08, 1.05 | 0.97-0.99 | +7 / +9 / +11 / +14 c |
+
+Nothing beats the reference everywhere. N8 is kept because step 0 is close to the reference on every count and the other steps add relief; step 1 is the everyday setting: most of the F4 relief of step 2 (R -17 % against -21 %) for less air and less tilt. Registers here = air power of partials 6, 8 over 3, 4 at equal loudness.
+
+## Sound: a tune on the computed trumpet (sound.py; lip B, 1 m, every note at 90 dB, against bach15)
+N8 step 1 on refT2, spectral centroid by note: open 2/3/4/5/6/8 x1.40/1.19/1.10/1.12/0.99/0.97, 1/3 x1.17, 12/3 x1.21, 13/3 x1.04 (mean x1.12): low and middle register brighter,
+high register unchanged. The first three harmonics stay within 2 dB; the change is in the upper ones. A 0.2 % change of the bore gives x1.00, below 0.5 dB. At equal mouth pressure the tune is 0.2 dB louder.
+Not in the model: steepening of the wave in the tube (the brass sound of loud playing), room, player. No listening test.
+
+## N9: high register only (N8 relief, attack of the 8th at or below the reference)
+The user heard the 8th of N8 as reluctant in the rendered tune: in that sound it reaches half level after 52 ms against 47 ms (90 dB), and partials 6-8 of the note are 9-14 dB weaker.
+- Sweep V1-V16 with `mopt.py`, start N8, throat, chamber and windows unchanged, higher `t8` (residue wanted on the 8th), lower `w8` (pitch). V3, V4 fast, but the shank wall falls to 0.4 mm: not buildable. New term `wall` (mm). V15, V16 (throat 4.4 mm) lose: less F4 relief or one note +7 %.
+- N9.json = V13: `mopt.py V13 base=bach15 kind=damp cup=0 fine=1 vd=2 lo=6 wp=2 wr=.2 pr=20 ang=6 wa=3 sh=-10 pos=59 lmax=0 rs=6e7 rmin=5e7 tol=0 t5=.5 thr=2.35 wall=1.02 p0=N8 t6=1.5 t8=2 w8=3`. Windows as N8.
+- Three lips, steps 0-3: no note above +5 % on the lip mean; attack of the 8th 0.96-1.01, worst of the usual fingerings 1.04; the tune: 45 ms at 90 dB. Price: the 8th is back at the reference pitch (-3 to +3 c, N8 +7 to +14), relief a little smaller step for step (step 2 = N8 step 1), air +3/+12/+15/+20 %.
+- Pitch of the 8th against attack: same line as before; a better 8th in both was not found.
+- Only the V designs are kept; part of their screening results is in commit 9ea5aac.
+- The user compared the rendered 8th (reference, N8, N9) and found N9 improved; N9 is the current design.
