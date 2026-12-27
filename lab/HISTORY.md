@@ -265,3 +265,22 @@ Measure as in the last section, with the tuning slide moved in the model until o
 
 - Even without limits the search ends near an existing wide backbore. In this model, at equal cup volume, shape gives 1-2 % for nothing and 3-6 % against slower high notes; no new shape stands out from those on sale.
 - Open question before any further optimisation: whether air work, or anything in this model, ranks mouthpieces the way players do.
+
+## Which number follows the players? Intonation, not air work (length/inh.py, ih2.py)
+- Petiot, Poirson, Gilbert (ICED 2005, hal-05614216): one trumpet, 12 interchangeable leadpipes, 10 professionals who could not tell which leadpipe they had. In the training session (4 leadpipes, 3 repeats) the product effect was significant for intonation, a test note, medium and high register and timbre, but **not** for response, centering and low register.
+- From their table 3 (peaks 2-10 and the intonation score) computed here: rms departure of the open resonances 2, 3, 4, 5, 6, 8 from a harmonic row, 10-19 c, against the score: r = -0.80, rank correlation -0.87, p < 0.001, n = 12. Also 8/4 alone: +0.68. The authors fit the same idea with R2 = 0.70. The choice of this one number was made after seeing the data; several were tried.
+- Limits: leadpipes, not mouthpieces; the score is for intonation, not for ease; the leadpipe dimensions are not published, so the model could not be checked on those shapes.
+- Same number in our model, same cup: Schilke 16C4 17.6, Bach 117 19.7, 7C 20.3, 24 21.5, **reference Bach 10 22.2**, Schilke A (SA) 29.6, N9 step 2 22.3. Tight backbores are out of tune (8th flat), open ones better: the claim of AR Resonance. The limit "8th-4th at most +3 c" of the last searches shut out this direction.
+- Search for the least departure at a given loss of onset (linear; cup fixed; length up to 93.3 mm, always at that limit). All notes of 5 fingerings against equal temperament, onset of the 6th / 8th open, air work lips B/A/H:
+
+| | rms open | rms 30 notes | onset 6th / 8th, dB | air work |
+|---|---|---|---|---|
+| Bach 10 | 22.2 | 22.7 | 0 / 0 | 1 |
+| Bach 24 | 21.5 | 22.6 | -0.3 / +1.1 | - |
+| Bach 117 | 19.7 | 21.7 | -1.0 / +1.9 | 0.98 / 0.98 / 0.98 |
+| Schilke 16C4 | 17.6 | 20.9 | -2.0 / +2.3 | 0.96 / 0.98 / 0.97 |
+| ih0.6 | 19.2 | 20.3 | -0.6 / +1.0 | 0.99 / 0.99 / 0.98 |
+| ih1.2 | 17.4 | 19.4 | -1.2 / +0.6 | 0.96 / 0.96 / 0.97 |
+| ih2.6 | 13.2 | 17.3 | -2.6 / +0.1 | 0.93 / 0.95 / 0.95 |
+
+- First shapes that beat ordinary ones on intonation and air work together, at a smaller or similar loss of onset of the 6th. Price: tone change 1.5-3.4 dB, onset of the 8th with valves down 0.8-2.7 dB, slide 16-23 mm further in, some conditions up to 1.07-1.27 heavier. Attack time not yet computed.
