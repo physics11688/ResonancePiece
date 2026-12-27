@@ -125,3 +125,18 @@ N7 gave up F4 relief and the pitch of the 8th. `mopt.py` got `w8` (weight on the
 - Air at equal loudness (`air.py`, lip B, steps 0-3): flow x1.02 / 1.12 / 1.16 / 1.21, open F4 x1.05 / 1.39 / 1.47 / 1.67 with pressure x1.01 / 0.91 / 0.92 / 0.88. The chamber costs the air, not the 4.7 mm throat. Lips A and H not run.
 - Endurance and flow separation are not modelled. Not run: windows deeper than 0.15 mm, other horns.
 - Balance (`balance.py`, usual fingerings, mean of three lips): semitone steps of R are no rougher than the reference (rms 9.3-10.2 % against 10.7 %), but the relief is in the low and middle register only. R of partials 6, 8 over partials 3, 4: reference 0.69, N8 steps 0-3 0.65 / 0.76 / 0.81 / 0.87, N6 step 3 0.87. Step 2 is therefore the recommended everyday setting.
+
+## Less pressure AND less air at equal loudness, no chamber: E1, E2 (computed, not adopted)
+`airopt.py`: fast air test (fingerings 0 and 12) used directly as the objective; 88 random backbores on the 1.2 mL cup, quadratic fit (leave-one-out rms about 1 %), optimum under limits on residue and pitch, then all 42 notes x 3 lips. Two levers, both small: a wider backbore lowers the pressure, a shallower cup (1.3 -> 1.2 mL) lowers the flow by about 5 % (lip B).
+
+| against bach15, lip B / A / H | E1 (attack kept) | E2 (widest useful) |
+|---|---|---|
+| air at equal loudness | 0.97 / 0.96 / 0.99 | 0.97 / 0.97 / 1.01 |
+| mouth pressure | 0.98 / 0.99 / 0.97 | 0.93 / 0.94 / 0.94 |
+| open F4 air, pressure | 1.01 / 1.01 / 1.04, 0.95 / 0.95 / 0.89 | 1.06 / 1.06 / 1.11, 0.87 / 0.87 / 0.83 |
+| attack of the 8th, mean (worst note) | 0.99 / 1.02 / 1.02 (1.05) | 1.05 / 1.17 / 1.24 (1.33) |
+| slot width, partial 4, mean | 0.89 | 0.86 |
+| open 8th (reference -51 c) | -51 c | -34 c |
+
+- Without a chamber the attack of the open 8th (lip H) follows its pitch against the 4th, not its residue: +3 c no delay, +6 c 1.11, +10 c 1.16, +14 c 1.21, +24 c 1.33; the shut N7 (-2 c, 0.99) and N8 (+7 c, 1.15) lie on the same line. Better pitch of the 8th and a fast attack are therefore opposed unless the chamber damps the octave below.
+- Conclusion: the inner shape of the mouthpiece can save only about 4-6 % of air power with the attack kept. Not worth a part. N8 remains; its dial covers the two kinds of ease separately (shut: air as the reference; steps 1-3: less pressure, more air).
