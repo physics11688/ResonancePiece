@@ -4,9 +4,10 @@ free, 3rd slide used on 13/123, against equal temperament + half player offset +
 base=NAME: reference mouthpiece NAME.json instead of the generic one; t5,t6,t8: extra residue wanted on partials 5,6,8 (dB).
 thr: throat radius (mm) of the design, from the cup exit to 22 mm, fading out at 45 (0 = as the reference).
 w8: factor on the weight of the pitch of the 8th.
+wall: least wall (mm) wanted in the shank, 62-86 mm (outer radius 4.85 at 87.3 mm, 1:40 on radius).
 ang: largest wall half-angle (deg) of widening parts behind the throat, wa: its weight."""
 import sys,json,numpy as np,lab as L;from scipy.optimize import least_squares
-CW=L.CW;M=L.M;A=dict(kind='helm',pos=56.,V=1.,f0=860.,wp=1.5,lo=1.,wr=1.,horn='refT2',shape=1,len=1,t=20.,p8=0.,mix=0,rs=1e8,pr=0.,tol=.3,cup=1,fine=0,sh=-99.,p0='',rmin=0.,t8=0.,t6=0.,vd=3.,lmax=6.,ang=0.,wa=0.,base='',t5=0.,thr=0.,w8=1.);out=sys.argv[1] if len(sys.argv)>1 else ''
+CW=L.CW;M=L.M;A=dict(kind='helm',pos=56.,V=1.,f0=860.,wp=1.5,lo=1.,wr=1.,horn='refT2',shape=1,len=1,t=20.,p8=0.,mix=0,rs=1e8,pr=0.,tol=.3,cup=1,fine=0,sh=-99.,p0='',rmin=0.,t8=0.,t6=0.,vd=3.,lmax=6.,ang=0.,wa=0.,base='',t5=0.,thr=0.,w8=1.,wall=0.);out=sys.argv[1] if len(sys.argv)>1 else ''
 for a in sys.argv[2:]:k,v=a.split('=');A[k]=type(A[k])(float(v)) if not isinstance(A[k],str) else v
 NN=len(M.NS);FW=np.array([M.FW[f[0]] for f in M.FING]);PW=np.array(M.WN if not isinstance(M.WN,dict) else [M.WN[n] for n in M.NS],float);PW=np.where(np.array(M.NS)>10,0,PW)
 W=np.sqrt(FW)[:,None]*np.sqrt(PW)[None];W[5:,5:]=0;W[:,5]*=np.sqrt(A['w8']);OFS=M.C3D+.5*M.POFF
@@ -48,6 +49,7 @@ def res(p):
     s=p[:NK] if A['shape'] else np.zeros(0);reg=[A['wr']*10*s,A['wr']*20*np.diff(np.r_[0,s,0],2)] if A['shape'] else []
     reg.append([3.*max(0.,A['sh']-float((C+OFS)[0,1:5].mean()))]);
     if A['wa']:q=np.array(mk(p)['bore']);q=q[q[:,0]>20];reg.append(A['wa']*np.clip(np.degrees(np.arctan(np.diff(q[:,1])/np.diff(q[:,0])))-A['ang'],0,None))
+    if A['wall']:q=np.array(mk(p)['bore']);reg.append(60*np.clip(A['wall']-(4.85+(87.3-q[:,0])*.025-q[:,1]),0,None)*((q[:,0]>62)&(q[:,0]<86)))
     return np.r_[(W_*E).ravel(),rl.ravel(),g8,(A['wp']*w*lowr).ravel(),(A['wp']*w*hi).ravel(),*reg,([A['wr']*.4*p[NK*A['shape']]] if A['len'] else [])]
 PB=err(L.lin(L.BASE,A['horn'])[0])[0]
 def rep(mp,nm):

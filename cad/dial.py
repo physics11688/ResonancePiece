@@ -1,5 +1,5 @@
 """Dial version of N3: front, rear, captive ring nut. The rear face has three shallow windows (narrow, middle, wide) open to the bore; the front has one deep notch open to the
-chamber. Turning the rear in 90 deg steps puts window 0 (none), 1, 2 or 3 under the notch. Four keys fix the steps. MP=N8 python3 dial.py OUTDIR (N8: current shape, N7, N6, N5, N3: earlier)
+chamber. Turning the rear in 90 deg steps puts window 0 (none), 1, 2 or 3 under the notch. Four keys fix the steps. MP=N8 python3 dial.py OUTDIR (N8: current shape, N9: faster 8th, N7, N6, N5, N3: earlier)
 SLIM=1 (default): the chamber follows the bore, 27 mm across; SLIM=0: first version with a plain ring chamber, 33 mm
 CUP=file.csv: rim and cup of a real mouthpiece, lines "depth_mm,radius_mm" from the outer edge of the rim over its highest point (depth 0) down to the throat
 (default: the 1-1/2C estimate of ../lab/cup15.py; CUP=old: the first generic cup, 1.6 mL, too large)"""
@@ -12,8 +12,8 @@ WIN=[float(q) for q in os.environ.get('WIN','12.05,18.1,24.1' if SLIM else '12.5
 P,DEP,CR=4.,1.,.7;RT=13.;RFL=12.8;TF=3.;CL=.2;Z0,Z1=ZJ-10.,ZJ-1.;RN=16.5;LIP=2.5;K0,K1,KW,KH=11.3,12.6,4.,1.2       # keys: radii, width, height
 RS,WALL,FL=15.,1.1,2.1                 # shoulder radius, wall between bore and chamber, flute cutter radius
 if SLIM:RI,RO,RB_,RA=7.3,8.9,6.05,6.7;DEP,RT,RFL,RN=.8,11.,10.8,13.4;K0,K1,KW=9.65,10.8,3.5;RS,FL=13.,1.9
-if G.NAME in('N5','N6','N7','N8'):                    # narrower joint: wider sealing faces and walls inside the same 27 mm; windows from the wanted resistances
-    RB_,RA,RI,RO,WALL=R1+1.4,6.15,6.95,8.7,1.3;WIN=[6*MU*np.log(RB_/R1)/(np.pi*(H*1e-3)**3)*360/q for q in((1.3e8,9e7,6.3e7) if G.NAME=='N8' else (1.6e8,1.2e8,8e7) if G.NAME in('N6','N7') else (8e7,5.5e7,4e7))]
+if G.NAME in('N5','N6','N7','N8','N9'):                    # narrower joint: wider sealing faces and walls inside the same 27 mm; windows from the wanted resistances
+    RB_,RA,RI,RO,WALL=R1+1.4,6.15,6.95,8.7,1.3;WIN=[6*MU*np.log(RB_/R1)/(np.pi*(H*1e-3)**3)*360/q for q in((1.3e8,9e7,6.3e7) if G.NAME in('N8','N9') else (1.6e8,1.2e8,8e7) if G.NAME in('N6','N7') else (8e7,5.5e7,4e7))]
 def rev(p):return cq.Workplane('XZ').polyline([(r,z) for z,r in p]).close().revolve(360,(0,0,0),(0,1,0))
 def cyl(r,a,c):return cq.Workplane('XY',origin=(0,0,a)).circle(r).extrude(c-a)
 def sec(r0,r1,mid,deg,a,c):
@@ -38,7 +38,7 @@ else:cham=cyl(RO,ZJ-ZD,ZJ).cut(cyl(RI,ZJ-ZD-1,ZJ+1))
 t=np.linspace(0,np.pi/2,9);inner=bore(1.2,ZJ);ZB,ri=1.07,16.97/2     # inside of the rim: 16.97 mm at .042 in depth (published measurement of a 1.5C-size piece; Bach nominal 17.00)
 ZG=ZJ-ZD-3.4
 rim=[(ZB*(1-np.sin(a)),ri+(10.6-ri)*(1-np.cos(a))) for a in t][1:]+[(3.*(1-np.cos(a)),10.6+2.9*np.sin(a)) for a in t][1:]
-RTH={'N6':2.1,'N7':2.2,'N8':2.35}.get(G.NAME,1.85);TH=next(z for z,r in G.BORE if r<=RTH+.01)  # start of the throat
+RTH={'N6':2.1,'N7':2.2,'N8':2.35,'N9':2.35}.get(G.NAME,1.85);TH=next(z for z,r in G.BORE if r<=RTH+.01)  # start of the throat
 CUP=os.environ.get('CUP',os.path.dirname(os.path.abspath(__file__))+'/../lab/data/cup15c.csv')
 if CUP!='old':                       # contour file
     c=np.loadtxt(CUP,delimiter=',');k=int(np.argmin(c[:,0]));c[:,0]-=c[k,0];assert c[0,1]>c[-1,1],'start at the outer edge';out=[tuple(q) for q in c[:k+1]];cup=c[k:]

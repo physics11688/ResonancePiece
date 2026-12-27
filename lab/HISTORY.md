@@ -155,3 +155,11 @@ Nothing beats the reference everywhere. N8 is kept because step 0 is close to th
 N8 step 1 on refT2, spectral centroid by note: open 2/3/4/5/6/8 x1.40/1.19/1.10/1.12/0.99/0.97, 1/3 x1.17, 12/3 x1.21, 13/3 x1.04 (mean x1.12): low and middle register brighter,
 high register unchanged. The first three harmonics stay within 2 dB; the change is in the upper ones. A 0.2 % change of the bore gives x1.00, below 0.5 dB. At equal mouth pressure the tune is 0.2 dB louder.
 Not in the model: steepening of the wave in the tube (the brass sound of loud playing), room, player. No listening test.
+
+## N9: high register only (N8 relief, attack of the 8th at or below the reference)
+The user heard the 8th of N8 as reluctant in the rendered tune: in that sound it reaches half level after 52 ms against 47 ms (90 dB), and partials 6-8 of the note are 9-14 dB weaker.
+- Sweep V1-V16 with `mopt.py`, start N8, throat, chamber and windows unchanged, higher `t8` (residue wanted on the 8th), lower `w8` (pitch). V3, V4 fast, but the shank wall falls to 0.4 mm: not buildable. New term `wall` (mm). V15, V16 (throat 4.4 mm) lose: less F4 relief or one note +7 %.
+- N9.json = V13: `mopt.py V13 base=bach15 kind=damp cup=0 fine=1 vd=2 lo=6 wp=2 wr=.2 pr=20 ang=6 wa=3 sh=-10 pos=59 lmax=0 rs=6e7 rmin=5e7 tol=0 t5=.5 thr=2.35 wall=1.02 p0=N8 t6=1.5 t8=2 w8=3`. Windows as N8.
+- Three lips, steps 0-3: no note above +5 % on the lip mean; attack of the 8th 0.96-1.01, worst of the usual fingerings 1.04; the tune: 45 ms at 90 dB. Price: the 8th is back at the reference pitch (-3 to +3 c, N8 +7 to +14), relief a little smaller step for step (step 2 = N8 step 1), air +3/+12/+15/+20 %.
+- Pitch of the 8th against attack: same line as before; a better 8th in both was not found.
+- Only the V designs are kept; part of their screening results is in commit 9ea5aac.
