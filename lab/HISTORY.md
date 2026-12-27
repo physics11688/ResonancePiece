@@ -246,3 +246,22 @@ Test: open, 2, 12, partials 2-6 and 8, three levels; each design gets its own tu
 - The gain of g341 falls to 1-2 %, worst condition 1.13. The statement "no note above +1 %" holds only at 90 dB with the lip tuning free.
 - The mean leaves out what cannot be played, so designs with fewer playable conditions look better than they are.
 - Noise of this measure is about 0.3 % on the mean: better than the free choice, and to be used from now on.
+
+## Length, cup shape and backbore together (length/)
+Measure as in the last section, with the tuning slide moved in the model until open partials 3-5 agree with bach15. Open and 12, partials 2-6 and 8, three levels, three lips. Noise about 0.5 % on the mean, 3 % on one condition.
+- Length alone: 7 mm shorter 0.98 / 0.99 / 0.98, but 8th-4th +12 c and a weaker onset of the 6th; 8 mm longer 1.04 (lip B only).
+- 64 designs, cup volume held at 1.306 mL. With pitch, onset and tone held near the reference: 0.98-0.99 (k421, k301), 2-5 conditions of about 105 above +5 %, 2-3 lost. Length stays within 85-93 mm and brings nothing.
+- Limits dropped, one design each, lips B/A/H:
+
+| dropped | air work | worst |
+|---|---|---|
+| pitch (limits wide, not removed) | 0.99 / 0.99 / 0.98 | 1.15 |
+| onset | 0.99 / 0.99 / 0.99 | 1.16 |
+| tone | 0.99 / 0.99 / 0.99 | 1.17 |
+| pitch and onset | 0.95 / 0.96 / 0.98 | 1.25 |
+| all, cup free | 0.94 / 0.96 / 0.97 | 1.29 |
+| all, cup as bach15 | 0.95 / 0.97 / 0.98 | 1.33 |
+| Schilke 16C4 backbore, for comparison | 0.96 / 0.98 / 0.97 | 1.22 |
+
+- Even without limits the search ends near an existing wide backbore. In this model, at equal cup volume, shape gives 1-2 % for nothing and 3-6 % against slower high notes; no new shape stands out from those on sale.
+- Open question before any further optimisation: whether air work, or anything in this model, ranks mouthpieces the way players do.
