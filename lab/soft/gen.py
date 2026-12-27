@@ -1,5 +1,5 @@
 """designs around a base; limits (note onset, pitch, wall) are checked linearly before any playing test"""
-import sys,json,numpy as np
+import sys,os,json,numpy as np
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,D);import lab as L
 K=np.array((10.7,14.,18.,22.,26.,30.,35.,40.,45.,50.,55.,60.,65.,70.,75.,80.,87.3));Q=[list(L.M.NS).index(q) for q in(2,3,4,5,6,8)];KS=[0,3]
 def zmax(z):return min(6.,4.87+(87.3-z)*.025-1.) if 62<z<84 else (6. if z<=62 else 4.87-.70)          # wall 1.0 mm in the shank, 0.70 at the tip
