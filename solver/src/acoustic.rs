@@ -105,21 +105,24 @@ impl Relax{
     }
 }
 #[derive(Clone,Copy,Debug)]
-struct LipProfile{q:f64,mass:f64,gap:f64,axial_ratio:f64,cross:f64,sweep:f64,zopen:f64}
+struct LipProfile{q:f64,mass:f64,gap:f64,axial_ratio:f64,cross:f64,sweep:f64,zopen:f64,width:f64}
 impl LipProfile{
-    fn legacy()->Self{Self{q:5.,mass:1.5,gap:0.0001,axial_ratio:1.6,cross:0.,sweep:0.,zopen:0.}}
+    fn legacy()->Self{Self{q:5.,mass:1.5,gap:0.0001,axial_ratio:1.6,cross:0.,sweep:0.,zopen:0.,width:0.007}}
     fn from_env()->Result<Self>{
         let Some(raw)=std::env::var_os("TRUMPETFORGE_LIP_PROFILE")else{return Ok(Self::legacy())};
         let raw=raw.to_str().ok_or("invalid lip profile")?;
         let p=raw.split(',').map(str::parse::<f64>).collect::<std::result::Result<Vec<_>,_>>()?;
-        if !(p.len()==6||p.len()==7)||p.iter().any(|x|!x.is_finite())||!(0.3..=30.).contains(&p[0])||
+        if !(6<=p.len()&&p.len()<=8)||p.iter().any(|x|!x.is_finite())||!(0.3..=30.).contains(&p[0])||
             !(0.05..=10.).contains(&p[1])||!(0.000025..=0.0004).contains(&p[2])||
-            !(0.7..=2.5).contains(&p[3])||p[4].abs()>0.5||!(0.0..=0.00003).contains(&p[5]){
-            return Err("invalid lip profile q,mass_area,gap_m,axial_ratio,cross,sweep_area_m2[,z_open]".into())
+            !(0.7..=2.5).contains(&p[3])||p[4].abs()>0.5||!(0.0..=0.0001).contains(&p[5]){
+            return Err("invalid lip profile q,mass_area,gap_m,axial_ratio,cross,sweep_area_m2[,z_open[,width_m]]".into())
         }
         let zopen=p.get(6).copied().unwrap_or(0.);
+        // Opening width of the lips, m (default 7 mm).
+        let width=p.get(7).copied().unwrap_or(0.007);
+        if !(0.001..=0.02).contains(&width){return Err("width must be 0.001..0.02 m".into())}
         if !(0.0..=3.).contains(&zopen){return Err("z_open must be 0..3".into())}
-        Ok(Self{q:p[0],mass:p[1],gap:p[2],axial_ratio:p[3],cross:p[4],sweep:p[5],zopen})
+        Ok(Self{q:p[0],mass:p[1],gap:p[2],axial_ratio:p[3],cross:p[4],sweep:p[5],zopen,width})
     }
 }
 #[derive(Clone,Copy)]
@@ -127,7 +130,7 @@ struct Lip{y:f64,v:f64,h0:f64,w:f64,q:f64,mass_area:f64,width:f64,axial:f64,axia
 impl Lip{
     fn new(hz:f64)->Self{Self::with_profile(hz,LipProfile::legacy())}
     fn with_profile(hz:f64,profile:LipProfile)->Self{
-        Self{y:profile.gap,v:0.,h0:profile.gap,w:2.*PI*hz,q:profile.q,mass_area:profile.mass,width:0.007,
+        Self{y:profile.gap,v:0.,h0:profile.gap,w:2.*PI*hz,q:profile.q,mass_area:profile.mass,width:profile.width,
             axial:0.,axial_v:0.,profile}
     }
     // Trapezoidal damped oscillator with explicit pressure force and contact penalty.
@@ -415,7 +418,7 @@ pub fn run(args:&[String])->Result<()>{
     }
     // Second mode narrows the aperture: static opening = y - z_open*axial, axial = 0.35 dp/(m ka).
     #[test]fn z_open_static_aperture(){
-        let profile=LipProfile{q:3.8,mass:0.46,gap:0.00019,axial_ratio:2.04,cross:0.,sweep:0.,zopen:2.3};
+        let profile=LipProfile{q:3.8,mass:0.46,gap:0.00019,axial_ratio:2.04,cross:0.,sweep:0.,zopen:2.3,width:0.007};
         let mut l=Lip::with_profile(400.,profile);let dp=800.;
         for _ in 0..200000{l.step(dp,1e-6);}
         let k=l.w*l.w;let ka=k*profile.axial_ratio.powi(2);

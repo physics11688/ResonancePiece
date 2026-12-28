@@ -31,6 +31,8 @@ Attack, starting pressure and air improve together; no bore shape did that. The 
 More bore search under the same assumptions will not give a new kind of mouthpiece. Ways out break one assumption each: (a) the lip is given: design how the piece holds the lip; (b) the trumpet is given: mouthpiece and leadpipe as one part; (c) a plain tube: side chambers, tried, cost 7-20 % air.
 
 ## 4. The moving area of the lips: a term our searches left out (ap.py)
+
+**The table below is for a one-mode lip and does not hold for the lip used elsewhere: see section 5.**
 **Correction to section 3.** "Vibrating mass" there is mass per area. A rim or step that narrows the vibrating part takes away mass and area together, so this number need not change. The proposal "support the lip, so it gets lighter" does not follow from section 3.
 
 Literature read:
@@ -55,3 +57,42 @@ Our solver was run with S = 0, and its fast mode ignores S. Threshold of a one-m
 - With lower Q (3.8, 2.6) most notes find no threshold once S is on; with 1.8 none even without S. So the one-mode lip is too simple for absolute numbers; the direction is the finding.
 - Not known: S of a real player; loudness, low notes and flexibility with a narrower part (less flow is likely to cost there); whether a step inside the rim narrows the vibrating part. Simply a smaller rim does it and exists; a lip restrictor is patented (US5353673, title only seen).
 - All rankings of bores in this repository were made with S = 0 and need checking with it.
+
+## 5. The moving area in the player's model (correction of section 4)
+`solver` now has the swept flow in the fast (modal) player, reciprocal to the pressure drive of both lip modes, and an optional 8th lip number, the opening width. With S = 0 its output is byte-identical to before; a test checks that the coupling makes no energy; onset in the time domain agrees with the direct threshold calculation (about 1.1-1.4 times it, short notes).
+
+**Withdrawn:** "width x0.8 lowers the threshold by 17-37 %". That was a one-mode lip. With the two-mode lip used everywhere else, narrowing width and area together gives -1..-4 % (attack, threshold), air work -2..-8 %: the smaller area helps, the smaller opening costs the same again.
+
+Measured background: [Boutin et al., ICSV26 2019](https://www.phys.unsw.edu.au/jw/reprints/ICSV-Boutin-final.pdf), trombone, one player analysed: the lips sweep forward before they open; effective sweeping width 13-16 mm in a 23 mm rim; this sweep is also what feeds energy to the lips. So S is real and not simply a loss (the model has both sides of it).
+
+**Do the bore rankings survive? (rank.py, 17 bores)** Air work: yes (rank correlation 0.99 at S 20, 0.94 at S 40 mm2). Attack: mostly (0.82, 0.76). Threshold: weakly (0.60, 0.58), hold: no (differences were within noise). z1 and v1: air work -5 -> -8..-10 %, but their small attack gain (-1.5 %) is gone.
+
+## 6. Support above and below the opening (plate.py, sup.py, loud.py)
+One lip as an elastic half plate (a stretched membrane gives the same picture), held by a rim of 16.5 mm inner diameter, free along the opening:
+
+| | S | opening width | mass per area | pitch at the same tissue |
+|---|---|---|---|---|
+| round rim 14.5 mm | x0.77 | x0.88 | x1.00 | x1.14-1.29 |
+| support 5 mm above and below the opening | x0.69 | x1.03 | x1.00 | x1.27-1.53 |
+| supports 5 mm left and right | x0.68 | x0.61 | x0.98 | x1.3-2.0 |
+
+S for two lips comes out at 50-90 mm2, the same order as the 40 mm2 of the artificial lips. Support above and below separates area from width; a round rim cannot.
+
+Played (Bach 10 bore, S 40 mm2, same notes, same lip pitch, against no support; %):
+
+| | attack | lowest pressure | air work | hold, cents |
+|---|---|---|---|---|
+| support 6 mm | -6 | -7 | -9 | +10 |
+| **support 5 mm** | **-10** | **-17** | **-15** | **+20** |
+| support 4 mm | -13 | -19 | -20 | +18 |
+| round rim 14.5 mm | -2 | -4 | -4 | +10 |
+| support 5 mm, lip H / lip A | -12 / -12 | -11 / -11 | -17 / -13 | +15 / +30 |
+
+Every partial (2-6, 8) improves on the averages for attack and air work, open and 1-2. Loudest level at equal pressure: -0.5..+2.5 dB. For lip A four held-note entries have no value.
+
+Limits:
+- Gain scales with S, which nobody has measured for a trumpet player. At S 20 mm2 a 36 % smaller area gives attack -6, threshold -3, air work -6 %.
+- The support is ideal: it holds the lip completely and costs nothing. A real ledge touches soft tissue: extra damping, slipping and discomfort are not in the model. Players may also already do this with their own muscles (Strauss).
+- **Cost:** at the same lip tension the pitch is 1.3-1.5 times higher, so low notes need a slacker lip. Partial 2 plays in the model because the lip is free to be tuned; whether a real lip gets that slack is not answered.
+- The ledge's effect on the cup bore is not in yet.
+- Prior art: US5353673 (Lynch, 1994), a bulge inside the cup against the LOWER lip, claims easier playing and high register; abstract and drawing read, no measurement seen. Support for both lips: not searched thoroughly.
