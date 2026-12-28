@@ -420,3 +420,8 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - About 2 % of air per 0.05 mL. Below 1.15 mL the gain flattens, the pitch gain disappears and the sound gets bright. The attack hardly depends on the cup. So under these conditions the effect cannot be made large: 5-8 %. For scale: at equal cup, the measured commercial backbores span about -4 to +14 % in the same measure (lip B).
 - z1 stays the candidate: the smallest cup inside the agreed range, and the least change of tone.
 - Limits: one start and one kind of shape per cup; the lips' intrusion into the cup is not in the model.
+
+## Correction: tone of z1 above 4 kHz, and blind listening (listen/)
+- "Tone within about 1 dB" for z1 held only up to 4 kHz, where the check ended. Per 1 kHz band from 1 to 8 kHz against Bach 10 (mic per lip flow, open): z1 +1.6 -0.9 +1.2 **-3.5 -3.9** -0.3 -0.5 dB; v1 +1.9 -1.4 -0.6 -0.3 -0.9 +1.5 -0.9 dB. In the computed sound at 97 dB the spectral centroid falls on most notes: z1 by up to 15 %, v1 by up to 10 %. So both sound somewhat darker, not brighter, and z1 is the darker one.
+- Soft high notes (90 dB): the pitch jumps by about 90 c while the lip is tuned, for Bach 10 as for z1; where the wanted pitch falls into the gap the note comes out 15-29 c sharp. Not a fault of z1 alone.
+- Five blind pairs were sent; no result yet.
