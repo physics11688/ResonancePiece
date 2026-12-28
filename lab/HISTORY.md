@@ -405,3 +405,18 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - Shape: cup 1.20 mL (to 14 mm), throat 3.60 mm to about 25 mm, then almost steps to 5.8 mm (30-50 mm) and 7.2 mm (70 mm to the exit); 92.5 mm long, tuning slide 4 mm further in; thinnest shank wall 1.30 mm (assumed outside taper). Length and throat stand at the limits of the search.
 - The higher starting pressure of the 8th written against v1 (+2 to +6 %) is within what copies of Bach 10 show (up to +7 %): it is no finding.
 - Left: lip tuning that holds the 6th up to 20 c narrower, the 8th up to 20 c; pitch still behind the Schilke (20.9 c). The air saving is due to the smaller cup. Gains are a few per cent on computed measures; audible or felt effect unknown.
+
+## How far does the cup size carry (designs s110, s115, z1, s125, s130)
+- Each cup got its own backbore under the same conditions as z1 (bx.py, TN 1.2, start v1). Volume to 14 mm from the rim plane; reference 1.31. Against Bach 10, lips B / A / H:
+
+| cup | attack | air work | 30-note error (22.7) | better in pitch on altered horns | tone 1500-2500 / 2500-4000 Hz |
+|---|---|---|---|---|---|
+| 1.10 mL | -1.8 / -1.0 / -0.8 % | -8.3 / -7.9 / -8.7 % | 22.5 c | 23 of 24 (-0.2 c) | +2.9 / +3.3 dB |
+| 1.15 mL | -2.1 / -0.5 / +0.1 % | -7.6 / -7.1 / -7.9 % | 22.0 c | 24 of 24 (-0.7 c) | +1.8 / +1.6 dB |
+| **1.20 mL (z1)** | -1.5 / -0.3 / -0.7 % | -5.1 / -5.8 / -6.0 % | 21.8 c | 24 of 24 (-0.9 c) | +0.8 / +0.3 dB |
+| 1.25 mL | -1.5 / -1.3 / -0.9 % | -2.0 / -3.5 / -3.2 % | 21.7 c | 24 of 24 (-0.9 c) | -0.1 / -1.5 dB |
+| 1.31 mL | -0.8 / -0.3 / -1.3 % | +1.1 / -0.4 / -0.3 % | 21.8 c | 24 of 24 (-0.8 c) | -1.6 / +0.1 dB |
+
+- About 2 % of air per 0.05 mL. Below 1.15 mL the gain flattens, the pitch gain disappears and the sound gets bright. The attack hardly depends on the cup. So under these conditions the effect cannot be made large: 5-8 %. For scale: at equal cup, the measured commercial backbores span about -4 to +14 % in the same measure (lip B).
+- z1 stays the candidate: the smallest cup inside the agreed range, and the least change of tone.
+- Limits: one start and one kind of shape per cup; the lips' intrusion into the cup is not in the model.
