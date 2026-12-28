@@ -50,7 +50,7 @@ Our solver was run with S = 0, and its fast mode ignores S. Threshold of a one-m
 | S 40 mm2 | 906 | none | none | none | none | 2298 |
 | S 40 mm2, width x0.8 | 311 | 1483 | 1491 | 2556 | 2051 | 1611 |
 
-- With the term, a width 20 % narrower lowers the threshold by 17-37 % on every partial (S 20), more for S 40. Without it, by nothing. Bore shapes moved it by 12 % at most.
+- With the term, a width 20 % narrower lowers the threshold by 17-37 % on every partial (S 20), more for S 40. Without it, by nothing. Bore shapes moved it by up to about 10 % on average over the notes (single notes up to 29 %).
 - Reason: the lip surface is a second, yielding wall of the cup. For S 40 its static compliance is about 1.7 times that of a 1.3 mL cup. "none" = no threshold found in the range searched.
 - With lower Q (3.8, 2.6) most notes find no threshold once S is on; with 1.8 none even without S. So the one-mode lip is too simple for absolute numbers; the direction is the finding.
 - Not known: S of a real player; loudness, low notes and flexibility with a narrower part (less flow is likely to cost there); whether a step inside the rim narrows the vibrating part. Simply a smaller rim does it and exists; a lip restrictor is patented (US5353673, title only seen).
