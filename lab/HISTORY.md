@@ -338,3 +338,18 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - Search stopped after the review of 2026-12-28; R1 kept for comparison. Metrics and rule were committed first, then 11 commercial backbores and R1 were computed against Bach 10, with six copies of Bach 10 (bore errors 0.05 mm) as the null.
 - Clear predictions only for the wide Schilke 16C4 and R1 (less air, but higher starting pressure and slower attack from the 5th up), the tight Schilke 14A4A (the opposite), Bach 7E and Yamaha Mark Gould. Seven others: practically the same.
 - R1 therefore is not "easier" than Bach 10 in every respect: soft high entries need 9-12 % more pressure in the model.
+
+## Less air and a quicker attack together: the cup (predict/cmp.py, tone.py; after the stored predictions)
+- The owner reports from own experience (not blind): Shires 1-1/2C and AR Resonance both take less air; the Shires also speaks quicker, the AR sounds good. With the cup fixed, no backbore gives both by the rule, so cup and throat were varied.
+- Against Bach 10 (cup 1.26 mL to 10 mm), means over lips B / A / H:
+
+| shape | attack | air work | 30-note pitch error (Bach 10 22.7) |
+|---|---|---|---|
+| cup 1.11 mL | 0 / 0 / +1 % | -7 / -6 / -7 % | 23.3 c |
+| cup 1.11 mL + Yamaha Mark Gould backbore | -3 / -3 / -2 % | -3 / -4 / -5 % | 24.8 c |
+| cup 1.11 mL + Yamaha 13A4A backbore | -1 / -1 / -1 % | -5 / -6 / -5 % | 24.0 c |
+| cup 1.41 mL (lip B) | +1 % | +9 % | 22.3 c |
+
+- Throat 3.86 instead of 3.66 mm: attack 0, air 0 (lip B). Rounder throat entrance: 0.
+- So the model has two axes, backbore and cup. A smaller cup with a slightly tight backbore gives less air and a quicker attack; the price is pitch and a cup outside the asked 1.2-1.4 mL, about 1 dB more above 800 Hz (cup alone), and a narrower range of lip tuning on the 3rd (40-60 c). The effects are small. No dimensions of the Shires or AR are known, so this is one possible reason, not an explanation.
+- AR Resonance: [dealer's guide](https://tcgakki.com/en/pages/arresonance): cups B-Lead on the same rim, five backbores Lead-L, throat 40 (#21) or 42 (#19); its cup B, deeper, is said to be softer and to respond well high up. In the model a bigger cup takes more air and leaves the attack unchanged.
