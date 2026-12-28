@@ -425,3 +425,6 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - "Tone within about 1 dB" for z1 held only up to 4 kHz, where the check ended. Per 1 kHz band from 1 to 8 kHz against Bach 10 (mic per lip flow, open): z1 +1.6 -0.9 +1.2 **-3.5 -3.9** -0.3 -0.5 dB; v1 +1.9 -1.4 -0.6 -0.3 -0.9 +1.5 -0.9 dB. In the computed sound at 97 dB the spectral centroid falls on most notes: z1 by up to 15 %, v1 by up to 10 %. So both sound somewhat darker, not brighter, and z1 is the darker one.
 - Soft high notes (90 dB): the pitch jumps by about 90 c while the lip is tuned, for Bach 10 as for z1; where the wanted pitch falls into the gap the note comes out 15-29 c sharp. Not a fault of z1 alone.
 - Five blind pairs were sent; no result yet.
+
+## Why it is always a trade-off (why/README.md)
+- 37 shapes reduce to about two numbers (cup volume, inertance); mouthpiece walls take only 4-10 % of the breath; changing the lip numbers by 20 % improves attack, starting pressure and air together, which no bore shape did. Bore search under a fixed lip is closed.
