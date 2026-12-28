@@ -1,9 +1,9 @@
-"""Does the gain hold on other trumpets and with machining errors? horns.py horn|mach N : 30-note rms error (c) and onset/peak against the Schilke backbore"""
+"""Does the gain hold on other trumpets and with machining errors? horns.py horn|mach N : 30-note rms error (c) and onset/peak against the Schilke backbore; env DS = absolute path of the design (shown as n57)"""
 import sys,os;mode,N=sys.argv[1],int(sys.argv[2]);sys.argv=['x','r','0','-10','1.4','.05','0']
 import ih6 as I,json,numpy as np;from multiprocessing import Pool
 SL,L,W=I.SL,I.L,I.W;E00=[tuple(a.copy() for a in e) for e in SL.E0]
 def rd(p):m=json.load(open(p))['mp'];return [tuple(q) for q in m['bore']],[tuple(q) for q in m['br']]
-D=dict(bach=rd(I.D+'/bach15.json'),B117=rd(W+'../ev/B117_366.json'),SC=rd(W+'../ev/SC_366.json'),e0=rd(W+'i6/e0.json'),n57=rd(W+'i6/n57.json'))
+D=dict(bach=rd(I.D+'/bach15.json'),B117=rd(W+'../ev/B117_366.json'),SC=rd(W+'../ev/SC_366.json'),e0=rd(W+'i6/e0.json'),n57=rd(os.environ['DS']))
 def fields(sd,amp,corr):       # one smooth random log-radius error along the horn, common to all fingerings where the elements are common (before the slide, bell)
     g=np.random.default_rng(sd);kn=np.arange(0,1.0001,corr);return kn,g.normal(size=len(kn))*amp
 def horn(sd,amp,corr):
@@ -20,7 +20,7 @@ def h1(a):
 def m1(sd):
     g=np.random.default_rng(sd);s,b=D['n57'];z,r=np.array(s).T
     if sd:
-        k=np.arange(0,95,8.);dr=np.interp(z,k,g.normal(size=len(k))*.025);r=np.where(z>1.6,r+dr,r);q=list(b[0]);q[2]*=1+g.normal()*.06;q[3]*=1+g.normal()*.02;q[5]*=1+g.normal()*.04;b=[tuple(q)]
+        k=np.arange(0,95,8.);dr=np.interp(z,k,g.normal(size=len(k))*.025);r=np.where(z>1.6,r+dr,r);b=[tuple(b[0][:2])+(b[0][2]*(1+g.normal()*.06),b[0][3]*(1+g.normal()*.02),b[0][4],b[0][5]*(1+g.normal()*.04))] if b else []
     f=I.F(([(float(a),float(c)) for a,c in zip(z,r)],b));return sd,I.met(f)
 if __name__=='__main__':
     with Pool(4) as Q:

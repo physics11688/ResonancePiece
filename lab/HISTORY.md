@@ -318,3 +318,18 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - **Machining:** 60 random copies, bore diameter sd 0.05 mm (8 mm grid), neck diameter 6 %, length 2 %, volume 4 %: 19.28 +- 0.10, worst 19.53. Onset at most 0.35 dB and peaks at most 0.7 dB under the Schilke backbore.
 - **Loud playing:** quasi-steady loss in the necks (coefficient 1.5, equivalent linear resistance). Neck speed about 4-8 m/s at 85 dB, 7-22 at 95, 34-49 at 105. Error by impedance peaks: 18.84 quiet, about 18.95 at 95 dB, about 19.1-19.2 at 105 dB, necks fully blocked 19.74; Schilke backbore 20.65 by the same measure. Air work with the loss of 95 dB: +4 % (without it +6 %).
 - **Slide:** with at most 7 mm / 4 mm further in: 19.5 (p7) / 19.8 (p4a) c; air work open notes, reflection player, lip B, 1.06 at the same pitch, 1.09-1.10 at the easiest.
+
+## A shape that can be made: R1, without a chamber (length/ih7.py, mk8.py, fin.py, draw.py)
+- n57 has a narrow neck, a cup with steps and six 0.42 mm holes. Rules here: bore of the front part only widens up to a joint, the rear part only narrows, necks as three slots 0.25 x 1.1 mm on a spigot (modelled as six round necks of radius 0.207 mm; the exact slot was not computed), slide at most 10 mm further in, nothing worse than the Schilke backbore as before.
+- Free smooth curves with a stepped cup reach 19.1 c (t4), but that cup has a ledge 3 mm below the rim and is dropped. With the reference cup and straight pieces only: chamber 19.7 (c10), **no chamber 20.1-20.2**. Half of n57's gain came from shapes one would not make. The chamber is then worth 0.5 c for about 5 % more air (figure of n57, not computed for c10), so it is dropped.
+- **R1** (diameters): reference cup to 8.6 mm; 3.60 from 10.2 to 23.5; cone to 6.25 at 27.5; 6.25 to 62.0; 8.90 at 62.6; 8.70 at 69; 8.15 at the end, 88.3. Cup 1.30 mL. Wall 0.8 mm at the tip (9.74 mm outside), about 1 mm elsewhere in the shank. One piece: drilled from the tip, the widening at 62 mm needs a small boring bar.
+
+| lips B/A/H | R1 against the Schilke backbore | against Bach 10 |
+|---|---|---|
+| pitch error | 20.24 against 20.89 c | 22.68 |
+| air work, mean | 1.01 / 1.00 / 1.00 | 0.96 / 0.98 / 0.97 |
+| worst condition | 1.06 / 1.02 / 1.03 | 1.04 / 1.23 / 1.14 |
+| real attack 6th, 8th, mean | 0.98-1.00 | 1.03-1.19 |
+
+- 48 horn variants: less error than the Schilke backbore in all, mean -0.5 to -0.6 c. 60 copies with bore errors of 0.05 mm (sd): 20.25 +- 0.08, worst 20.48. Slide 8.6 mm further in than Bach 10; versions for 7 / 4 mm: 20.4 / 20.6.
+- So R1 is a Schilke-class backbore with about 3 % less pitch error: safe, but not a step a player would notice over the Schilke. Against Bach 10 the error is 11 % smaller and air 2-4 % less, at a slower attack, as with the Schilke itself.
