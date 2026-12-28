@@ -1,6 +1,6 @@
 """op.py init|opt OUT N SEED. Free: cup shape at fixed volume (rim 1.6 mm fixed), throat, backbore, length (-13..+6 mm, taken between 10 and 60 mm). Slide set. Limits: 8th-4th -PM..+PM c, 6th-3rd +-6, all partials 7 c, onset 6th -.6, 8th -.1, 3rd-5th -1 dB, tone 1 dB, wall."""
 import sys,os,json,glob,time
-W=os.path.dirname(os.path.abspath(__file__))+'/';mode,o,N,sd=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);E_=lambda k,v:float(os.environ.get(k,v));PM=E_('PM',3);TONE=E_('TONE',1);FIXCUP=E_('FIXCUP',0);SEC=E_('SEC',26)
+W=os.path.dirname(os.path.abspath(__file__))+'/';mode,o,N,sd=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);E_=lambda k,v:float(os.environ.get(k,v));PM=E_('PM',3);TONE=E_('TONE',1);FIXCUP=E_('FIXCUP',0);SEC=E_('SEC',26);RMIN=E_('RMIN',1.8)
 sys.path.insert(0,W);import numpy as np,slide as SL
 L=SL.L;D=SL.D;Q=[list(L.M.NS).index(q) for q in(2,3,4,5,6,8)];KS=[0,3];B=np.array(SL.B0);os.makedirs(W+o,exist_ok=True)
 Z=np.unique(np.r_[B[B[:,0]<9.,0],np.arange(9.,17.,.5),np.arange(17.,87.,1.),87.3]);Rb=np.interp(Z,*B.T);KC=np.r_[3.2,4.8,6.4,8.];KB=np.r_[10.,12.,14.5,17.,20.,23.,26.,30.,34.,38.,42.,46.,50.,55.,60.,65.,70.,75.,80.,87.3];nC,nB=len(KC),len(KB)
@@ -9,12 +9,12 @@ wm=np.array([min(6.,4.87+(87.3-a)*.025-1.) if 62<a<84 else (99. if a<12 else (6.
 zf=np.linspace(0,14,701);vol=lambda z,r:np.trapezoid(np.pi*np.interp(zf,z,r)**2,zf)/1000;V0=vol(*B.T);bump=np.interp(Z,[0,1.6,5,8,10],[0,0,1,1,0])
 def shp(x):
     dc,db,dl=x[:nC]*(0 if FIXCUP else 1),x[nC:nC+nB],x[-1];z=np.interp(Z,[0,10,60,87.3],[0,10,60+dl,87.3+dl])
-    r=Rb*np.exp(np.interp(Z,np.r_[0,1.6,KC,KB],np.r_[0,0,dc,db]));r=np.minimum(np.maximum(r,1.8),wm);c=Z<=9.;s=0.
+    r=Rb*np.exp(np.interp(Z,np.r_[0,1.6,KC,KB],np.r_[0,0,dc,db]));r=np.minimum(np.maximum(r,RMIN),wm);c=Z<=9.;s=0.
     if FIXCUP:r[Z<=8.6]=Rb[Z<=8.6]
     else:
         for _ in range(4):
             v=vol(z,r*np.exp(s*bump));s-=(v-V0)/(2*V0*.75)
-        r=r*np.exp(s*bump);r[c]=np.minimum.accumulate(r[c]);r=np.maximum(r,1.8)
+        r=r*np.exp(s*bump);r[c]=np.minimum.accumulate(r[c]);r=np.maximum(r,RMIN)
     return [(float(a),float(q)) for a,q in zip(z,r)]
 fq=np.arange(100.,3000.,20.)
 def info(s,tone=True):

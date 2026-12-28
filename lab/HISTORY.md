@@ -284,3 +284,23 @@ Measure as in the last section, with the tuning slide moved in the model until o
 | ih2.6 | 13.2 | 17.3 | -2.6 / +0.1 | 0.93 / 0.95 / 0.95 |
 
 - First shapes that beat ordinary ones on intonation and air work together, at a smaller or similar loss of onset of the 6th. Price: tone change 1.5-3.4 dB, onset of the 8th with valves down 0.8-2.7 dB, slide 16-23 mm further in, some conditions up to 1.07-1.27 heavier. Attack time not yet computed.
+
+## Better intonation with nothing worse than the Schilke 16C4 backbore (length/ih6.py, vs.py, refl.py, dc.py)
+- Goal: least rms pitch error of 30 notes (5 fingerings, partials 2-6 and 8, equal temperament). Limits, all against the Schilke 16C4 backbore on the same cup: onset of each note incl. partials 9, 10, 12 (0.05 dB), peak height (0.3 dB), tone distance from the reference, pitch of the high partials, slide at most 10 mm (or 4 mm) further in. The slide limit is an assumption.
+- Lips B/A/H, against the Schilke backbore:
+
+| | error, c | slide, mm | air work | worst condition | real attack 6th, 8th |
+|---|---|---|---|---|---|
+| Bach 10 | 22.7 | 0 | | | |
+| Schilke 16C4 | 20.9 | -2.4 | 1 | | 1 |
+| h3, no chamber | 20.6 | -4 | 1.00 / 1.00 / 1.00 | 1.06 | 1.00-1.01 |
+| e0, no chamber | 20.05 | -10 | 1.00 / 1.00 / 0.99 | 1.05 | 0.98-1.00 |
+| h1, 0.03 mL chamber | 19.9 | -10 | 1.03 / 1.03 / 1.02 | 1.14 | 0.99-1.02 |
+| f3, 0.37 mL chamber | 19.1 | -10 | 1.22 / 1.20 / 1.18 | 1.52 | 0.95-0.99 (B, H) |
+
+- So shape alone gains 0.3-0.8 c of 20.9 over a mouthpiece one can buy. In the leadpipe data (slope 0.3 points per cent of open-note error) that is about 0.1-0.2 points of 10: not a difference a player would notice. A chamber improves pitch but costs air.
+- Giving up one limit at a time (from 20.5 at 4 mm slide): onset 0.5 dB -> 20.3, 1 dB -> 20.1, tone free to 2.8 dB -> 20.5, slide 20 mm -> 19.1. Only the slide, i.e. moving length from the cylindrical slide into the mouthpiece, matters.
+- Error of the 2-3 fingering is 28.6-29.6 c in every design: that is the trumpet, not the mouthpiece.
+- **Fault in the player:** play.modes can miss the strongly damped pole of a chamber. Impedance errors 10-45 % in some bands for test shapes with 0.2-0.28 mL and for three earlier trial shapes; their air work is void. The overall `z` error printed stays near 3-14 % and does not show it. dc.py prints the error by band. f3, N8 step 1 and N9 step 2 (open) are fitted well; h1 up to 3 % between 1 and 2.2 kHz.
+- refl.py is a second player without poles or fits (reflection function). It gives f3 +20 % over the same bore without the chamber (partial 4), as the modal player does: the cost of the chamber is real in this lip model.
+- All of this on one trumpet model (refT2).
