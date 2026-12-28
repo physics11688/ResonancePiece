@@ -353,3 +353,18 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - Throat 3.86 instead of 3.66 mm: attack 0, air 0 (lip B). Rounder throat entrance: 0.
 - So the model has two axes, backbore and cup. A smaller cup with a slightly tight backbore gives less air and a quicker attack; the price is pitch and a cup outside the asked 1.2-1.4 mL, about 1 dB more above 800 Hz (cup alone), and a narrower range of lip tuning on the 3rd (40-60 c). The effects are small. No dimensions of the Shires or AR are known, so this is one possible reason, not an explanation.
 - AR Resonance: [dealer's guide](https://tcgakki.com/en/pages/arresonance): cups B-Lead on the same rim, five backbores Lead-L, throat 40 (#21) or 42 (#19); its cup B, deeper, is said to be softer and to respond well high up. In the model a bigger cup takes more air and leaves the attack unchanged.
+
+## Shires 1.5C: what is published, and the bowl cup (predict/designs bowl, bowlS, vcup, a0)
+- Shires' own trumpet mouthpiece chart (image supplied by the owner): USA 1.5C throat 27 (3.66 mm), length 3.431 in (87.15 mm), shank 0.385 in, 3.25 oz (92 g), backbore "standard"; versions 24/24 and 26/24 have throat 24 (3.86) or 26 (3.73) and backbore 24. Throat and length equal our reference (3.66, 87.3 mm), so for the plain 1.5C the difference must lie in cup, backbore, rim or mass. The chart does not give the cup.
+- A player on Trumpet Herald (viewtopic.php?p=1453724, read only through a search summary) calls the 1.5C cup very bowl shaped with a tight throat entrance.
+- Drawn as an assumed bowl on the Bach 10 backbore, against Bach 10, means over lips B / A / H:
+
+| shape | attack | air work | 30-note error (Bach 10 22.7) |
+|---|---|---|---|
+| bowl, same volume (1.31 mL to 14 mm) | -2 / -4 / -2 % | +1 / 0 / -1 % | 23.2 c |
+| bowl, 1.20 mL | -2 / -3 / -2 % | -4 / -5 / -6 % | 23.7 c |
+| V shape, same volume (lip B) | 0 | 0 | 22.8 c |
+| a0 (length/ih9.py: free cup and backbore, 1.25 mL to 14 mm, no lowered onset allowed) | -2 / -1 / -1 % | -3 / -3 / -4 % | 21.4 c |
+
+- A bowl speaks quicker at equal volume; slightly smaller it also takes less air. That agrees with what the owner reports of the Shires, but the bowl is assumed, not measured, and the report was known beforehand: consistent, not a test.
+- a0 is better than Bach 10 in all three means. Single conditions can be up to 4 % heavier (lip B). It is 92.3 mm long, 8.0 mm wide inside at 70 mm and 7.0 mm at 89 mm (undercut: hard to bore from one end). Not yet checked: walls, machining errors, other horns, the 0.5 mm finish of the attack rule. The null copies vary by up to 0.5 % in mean attack and 1.1 % in mean air work.
