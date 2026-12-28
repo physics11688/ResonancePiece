@@ -2,7 +2,7 @@ import json,numpy as np;W='/tmp/claude-0/s/797265838617/scratchpad/'
 P=lambda t:{(z['k'],z['q']):z for z in json.load(open(W+'pred/pred_%s.json'%t))['B10']}
 def E(t):
     d=json.load(open(W+'len/ev_%s.json'%t));return np.array(d.get('B10',d.get('bach15'))[1],float)
-b,e=P('B'),E('B');L=dict(Q1='less lip damping (Q x1.25)',Q0='more lip damping (Q x0.8)',M0='lighter lip x0.8',M1='heavier lip x1.25',G0='smaller rest opening x0.8',G1='larger rest opening x1.25')
+b,e=P('B'),E('B');import sys;L=dict(Q1='less lip damping',M0='lighter lip',S08='moving area 8 mm2',S20='moving area 20 mm2',S32='moving area 32 mm2',S40='moving area 40 mm2')
 for t,l in L.items():
     p=P(t);o=[]
     for m in('att','thr'):
