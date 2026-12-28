@@ -312,3 +312,9 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - Real attack of the 6th and 8th against the Schilke backbore, mean 0.96-1.00, worst 1.00.
 - The modal fit of n57 is off by 4-5 % between 200 and 1500 Hz (missed chamber pole, see above); hence the second player.
 - Not checked: losses from fast air in the necks at loud playing (linear estimate about 8 m/s at 2 kPa, 500 Hz), sensitivity to machining errors, other trumpets.
+
+## Does n57 hold? Other horns, machining errors, loud playing (length/horns.py, jet.py, hw.py)
+- **Other horns:** 48 variants of the one horn model, smooth random errors of the bore (sd 3 % in radius, first 30 cm and last 60 cm). n57 has less pitch error than the Schilke backbore in 48 of 48 (mean -1.3 and -1.4 c, range -2.7 to 0.0), e0 also in 48 of 48. Against Bach 10 the means are 21.6 / 24.9 and 19.8 / 23.3; single horns can go the other way at a small margin for the plain shapes. Air work on 4 of them (reflection player, lip B, partials 3, 4, 6): +6 to +7 % at the same pitch, +10 to +12 % at the easiest pitch, as on the first horn. These are variants of one digitised trumpet, not measured other makes.
+- **Machining:** 60 random copies, bore diameter sd 0.05 mm (8 mm grid), neck diameter 6 %, length 2 %, volume 4 %: 19.28 +- 0.10, worst 19.53. Onset at most 0.35 dB and peaks at most 0.7 dB under the Schilke backbore.
+- **Loud playing:** quasi-steady loss in the necks (coefficient 1.5, equivalent linear resistance). Neck speed about 4-8 m/s at 85 dB, 7-22 at 95, 34-49 at 105. Error by impedance peaks: 18.84 quiet, about 18.95 at 95 dB, about 19.1-19.2 at 105 dB, necks fully blocked 19.74; Schilke backbore 20.65 by the same measure. Air work with the loss of 95 dB: +4 % (without it +6 %).
+- **Slide:** with at most 7 mm / 4 mm further in: 19.5 (p7) / 19.8 (p4a) c; air work open notes, reflection player, lip B, 1.06 at the same pitch, 1.09-1.10 at the easiest.
