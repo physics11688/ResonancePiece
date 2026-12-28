@@ -369,3 +369,23 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - A bowl speaks quicker at equal volume; slightly smaller it also takes less air. That agrees with what the owner reports of the Shires, but the bowl is assumed, not measured, and the report was known beforehand: consistent, not a test.
 - a0 is better than Bach 10 in all three means. Single conditions can be up to 4 % heavier (lip B). It is 92.3 mm long, 8.0 mm wide inside at 70 mm and 7.0 mm at 89 mm (undercut: hard to bore from one end). Not yet checked: walls, machining errors, other horns, the 0.5 mm finish of the attack rule. The null copies vary by up to 0.5 % in mean attack and 1.1 % in mean air work.
 - Sources supplied by the owner on 2026-12-28: [Jim Fox's charts](https://mouthpieceexpress.com/blogs/resources/jim-foxs-ultimate-mouthpiece-comparison-charts-trumpet) order models by rim diameter only (Bach 1.5C and 3C "as measured": 17.02 and 16.89 mm; the page itself warns of about 0.5 mm); no cup, and neither Shires nor AR Resonance is listed. [Yamaha's catalogue](https://data.yamaha.com/files/download/brochure/6/1267056/WA-37R.pdf) (p. 6-11) gives rim diameter, throat (3.65 mm for most trumpet models, 3.72 and 3.88 for a few) and classes, no cup volume. It says a U cup with a sharp shoulder gives "easy-to-play resistance and a well-defined, bright sound", a V cup low resistance and a soft, dark tone. That is the maker's general statement, not data. It fits the quicker attack of our bowl; our V shape, however, came out the same as the reference.
+
+## Easy to bore: smooth cup + backbore that only widens (length/bw.py, hb.py; designs w*, v*)
+- 8 numbers only (cup curve, throat end, five widening steps, length), throat 3.66 mm, shank wall kept at 1.0 mm or more for an assumed 9.78 mm tip and 1:20 taper. Search: least 30-note pitch error with no note's onset gain below Bach 10 by more than a set amount.
+- Against Bach 10, lips B / A / H:
+
+| shape | attack | air work | 30-note error (22.7) | cup |
+|---|---|---|---|---|
+| **v1** | -1.5 / -0.3 / +0.3 % | -5.4 / -5.0 / -5.8 % | 22.0 c | 1.20 mL to 14 mm (reference 1.31), ordinary depth |
+| v2 | +0.3 / +1.3 / +2.8 % | -6.4 / -5.7 / -5.7 % | 21.4 c | same cup |
+| v3 | -0.8 / -0.8 / -1.3 % | -0.1 / -0.7 / -1.2 % | 21.8 c | reference cup |
+| w1 | -1.2 / -0.1 / 0 % | -6.7 / -6.4 / -6.7 % | 21.6 c | bowl, 1.20 mL, throat reached at about 6.5 mm |
+| w1 cup + Bach 10 backbore | -2.1 / -2.8 / -1.8 % | -3.7 / -5.0 / -5.5 % | 23.7 c | |
+| w1 cup + Schilke 16C4 backbore | +1.1 / +4.5 / +6.2 % | -8.1 / -6.4 / -7.1 % | 21.8 c | |
+| cup cS (1.16 mL) + Bach 10 backbore | -0.3 / +0.5 / +0.7 % | -6.8 / -6.4 / -6.7 % | 23.3 c | |
+| Schilke 16C4 backbore, reference cup | +4.1 / +6.6 / +10.3 % | -4.4 / -2.3 / -3.1 % | 20.9 c | |
+
+- w1 withdrawn: so shallow that the lips could touch the bottom, which the model does not contain. v1 is the candidate.
+- v1: 24 altered horns: pitch error below Bach 10 in 24 of 24 (-0.65 c on average), onset gain unchanged. Machining errors were run for w1 only (3 copies: attack within 1.3 points, air within 1.2 points).
+- What the comparison says: the saving in air comes from the smaller cup (v3, with the reference cup, saves almost nothing); the backbore's part is to undo the loss of pitch that a smaller cup brings. The Schilke backbore is still better in pitch (20.9 c) but slower in attack and heavier in air than v1.
+- Prices of v1: 8th up to 3 % slower (lip H), 8th starts at 2-6 % more pressure, lip tuning on the 6th 0-20 c narrower, tone about 1 dB stronger at 800-2500 Hz and 1.3 dB weaker above 2500 Hz. The gains are a few per cent.
