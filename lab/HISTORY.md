@@ -333,3 +333,8 @@ Measure as in the last section, with the tuning slide moved in the model until o
 
 - 48 horn variants: less error than the Schilke backbore in all, mean -0.5 to -0.6 c. 60 copies with bore errors of 0.05 mm (sd): 20.25 +- 0.08, worst 20.48. Slide 8.6 mm further in than Bach 10; versions for 7 / 4 mm: 20.4 / 20.6.
 - So R1 is a Schilke-class backbore with about 3 % less pitch error: safe, but not a step a player would notice over the Schilke. Against Bach 10 the error is 11 % smaller and air 2-4 % less, at a slower attack, as with the Schilke itself.
+
+## Predictions before playing (predict/)
+- Search stopped after the review of 2026-12-28; R1 kept for comparison. Metrics and rule were committed first, then 11 commercial backbores and R1 were computed against Bach 10, with six copies of Bach 10 (bore errors 0.05 mm) as the null.
+- Clear predictions only for the wide Schilke 16C4 and R1 (less air, but higher starting pressure and slower attack from the 5th up), the tight Schilke 14A4A (the opposite), Bach 7E and Yamaha Mark Gould. Seven others: practically the same.
+- R1 therefore is not "easier" than Bach 10 in every respect: soft high entries need 9-12 % more pressure in the model.

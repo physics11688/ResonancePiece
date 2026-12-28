@@ -1,0 +1,115 @@
+
+## thr   null rms by partial (mean of lips): +0% +0% +0% +0% +2% +3%
+            2       3       4       5       6       8
+B24         .       .       .       .       .       .
+B7          .       .       .       .       .       .
+B76         .       .       .       .       .       .
+B117        .       .       .       .       .     +8%
+G7C         .       .       .       .       .       .
+SX          .       .       .       .       .       .
+SC          .       .       .     +6%    +11%    +12%
+SA          .       .       .     -6%       .       .
+YC          .       .       .       .       .       .
+YA          .       .       .       .       .       .
+YMG         .       .       .       .       .       .
+R1          .       .       .     +9%    +12%     +9%
+false alarms among the null copies: 0 of 36; predicted cells 8 of 72
+
+## thr_fix   null rms by partial (mean of lips): +0% +6% +2% +4% +14% +7%
+            2       3       4       5       6       8
+B24         .    +24%       .       .       .       .
+B7          .       .       .       .       .       .
+B76         .       .       .       .       .       .
+B117        .       .       .       .       .       .
+G7C         .       .       .       .       .       .
+SX          .       .       .       .       .       .
+SC          .       .    +23%    +43%    +39%       .
+SA          .       .       .       .       .       .
+YC          .    +24%       .       .       .       .
+YA          .       .       .       .       .       .
+YMG         .       .       .       .       .       .
+R1          .       .    +23%    +63%       .       .
+false alarms among the null copies: 0 of 36; predicted cells 7 of 72
+
+## att   null rms by partial (mean of lips): +1% +0% +1% +1% +1% +1%
+            2       3       4       5       6       8
+B24         .       .       .       .       .       .
+B7          .       .       .       .       .       .
+B76         .       .       .       .       .       .
+B117        .       .       .       .       .       .
+G7C         .       .       .       .       .       .
+SX          .       .       .       .       .       .
+SC          .     +5%     +5%     +9%    +10%       .
+SA        -3%     -6%     -6%     -8%     -8%     -9%
+YC          .       .       .       .       .       .
+YA          .       .       .       .       .       .
+YMG         .       .       .       .     -4%     -6%
+R1          .     +5%       .     +7%       .       .
+false alarms among the null copies: 0 of 36; predicted cells 14 of 72
+
+## att_fix   null rms by partial (mean of lips): +0% +1% +1% +0% +1% +0%
+            2       3       4       5       6       8
+B24         .       .       .     +4%     +6%       .
+B7          .       .       .       .       .       .
+B76         .       .       .       .       .       .
+B117        .       .     +4%     +7%     +8%     +5%
+G7C         .       .     +3%     +4%     +6%       .
+SX          .       .       .       .       .       .
+SC          .       .     +5%    +11%    +15%    +10%
+SA          .       .     -5%       .       .    -10%
+YC          .       .       .     +4%     +6%       .
+YA          .       .       .       .       .       .
+YMG         .       .       .       .       .     -7%
+R1          .       .     +5%    +11%    +12%     +9%
+false alarms among the null copies: 0 of 36; predicted cells 22 of 72
+
+## hold   null rms by partial (mean of lips): +10c +5c +9c +6c +5c +2c
+            2       3       4       5       6       8
+B24         .    -20c       .       .       .       .
+B7          .       .       .       .       .       .
+B76         .       .       .       .       .       .
+B117        .       .       .       .       .       .
+G7C         .       .       .       .       .       .
+SX          .       .       .       .       .       .
+SC          .       .       .       .       .    -40c
+SA          .       .       .       .       .       .
+YC          .    -20c       .       .       .       .
+YA          .       .       .       .       .       .
+YMG         .       .       .       .       .       .
+R1          .       .       .       .       .    -40c
+false alarms among the null copies: 0 of 36; predicted cells 4 of 72
+
+## fail   null rms by partial (mean of lips): +0pt +0pt +0pt +0pt +0pt +0pt
+            2       3       4       5       6       8
+B24         .    +1pt       .       .       .       .
+B7          .       .       .       .       .    +1pt
+B76         .       .       .       .       .       .
+B117        .       .       .       .    +1pt       .
+G7C         .    +1pt       .       .       .       .
+SX          .       .       .       .       .    +1pt
+SC          .       .       .       .    +1pt    +3pt
+SA          .       .       .       .       .       .
+YC          .    +1pt       .       .       .       .
+YA          .       .       .       .       .       .
+YMG         .       .       .       .       .       .
+R1          .       .       .       .       .    +3pt
+false alarms among the null copies: 0 of 36; predicted cells 9 of 72
+
+## work   null rms by partial (mean of lips): +1% +1% +0% +1% +1% +1%
+            2       3       4       5       6       8
+B24         .     -2%       .       .       .       .
+B7          .     -2%     +1%       .       .       .
+B76         .       .     +2%       .       .       .
+B117        .     -5%       .       .     -7%       .
+G7C         .     -3%       .       .       .       .
+SX          .     -1%     +2%       .       .       .
+SC          .     -6%     -3%     -2%    -10%       .
+SA        +7%    +11%     +6%    +15%    +17%       .
+YC          .     -2%       .       .       .       .
+YA          .       .     +2%       .       .       .
+YMG         .     +4%     +3%     +4%       .       .
+R1          .     -6%     -2%       .     -9%       .
+false alarms among the null copies: 0 of 36; predicted cells 26 of 72
+
+missing notes (count of 2, for work of 6): {'SC att_fix B 2': 1, 'R1 att_fix B 2': 1, 'SC att_fix A 2': 1, 'R1 att_fix A 2': 2, 'SA att_fix B 8': 1, 'YA att_fix B 8': 1, 'YMG att_fix B 8': 1}
+work: missing conditions of 108: {'SA': 3, 'YMG': 6, 'SC': 15, 'B24': 9, 'B117': 10, 'G7C': 7, 'YC': 10, 'R1': 12, 'B10': 6, 'B7': 7, 'B76': 5, 'SX': 4, 'YA': 4}
