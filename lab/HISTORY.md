@@ -389,3 +389,19 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - v1: 24 altered horns: pitch error below Bach 10 in 24 of 24 (-0.65 c on average), onset gain unchanged. Machining errors were run for w1 only (3 copies: attack within 1.3 points, air within 1.2 points).
 - What the comparison says: the saving in air comes from the smaller cup (v3, with the reference cup, saves almost nothing); the backbore's part is to undo the loss of pitch that a smaller cup brings. The Schilke backbore is still better in pitch (20.9 c) but slower in attack and heavier in air than v1.
 - Prices of v1: 8th up to 3 % slower (lip H), 8th starts at 2-6 % more pressure, lip tuning on the 6th 0-20 c narrower, tone about 1 dB stronger at 800-2500 Hz and 1.3 dB weaker above 2500 Hz. The gains are a few per cent.
+
+## Candidate z1: 8th and tone also held (length/bx.py; replaces v1)
+- As v1, but the throat diameter is free (3.60-3.86), 7 widening steps, onset gain of the 8th at least 0.2 dB above Bach 10 and all others not below it, and a limit on the change of tone (env TN).
+- Without the tone limit (y1, y2) pitch reaches 21.2 / 20.7 c, but everything above 2500 Hz falls by about 4 dB: rejected as dull. With it:
+
+| shape | attack B / A / H | air work B / A / H | 30-note error (Bach 10 22.7) | tone by band 200-800 / -1500 / -2500 / -4000 Hz |
+|---|---|---|---|---|
+| **z1** | -1.5 / -0.3 / -0.7 % | -5.1 / -5.8 / -6.0 % | 21.8 c | 0 / +1.1 / +0.8 / +0.3 dB |
+| z1, 3 copies with machining errors | -1.5 to +0.7 % | -5.0 to -6.3 % | 21.5-21.9 c | same within 0.3 dB |
+| z3 | -0.3 / +1.0 / +1.6 % | -5.3 / -5.3 / -6.3 % | 21.4 c | -0.1 / +1.3 / +0.8 / -0.9 dB |
+| v1 (before) | -1.5 / -0.3 / +0.3 % | -5.4 / -5.0 / -5.8 % | 22.0 c | 0 / +1.0 / +1.1 / -1.3 dB |
+
+- 24 altered horns: z1 better in pitch than Bach 10 in 24 of 24 (mean -0.88 c); no onset lost by more than 0.04 dB. The Schilke 16C4 backbore: mean -2.03 c, but 21 of 24 and up to 2.8 dB onset lost.
+- Shape: cup 1.20 mL (to 14 mm), throat 3.60 mm to about 25 mm, then almost steps to 5.8 mm (30-50 mm) and 7.2 mm (70 mm to the exit); 92.5 mm long, tuning slide 4 mm further in; thinnest shank wall 1.30 mm (assumed outside taper). Length and throat stand at the limits of the search.
+- The higher starting pressure of the 8th written against v1 (+2 to +6 %) is within what copies of Bach 10 show (up to +7 %): it is no finding.
+- Left: lip tuning that holds the 6th up to 20 c narrower, the 8th up to 20 c; pitch still behind the Schilke (20.9 c). The air saving is due to the smaller cup. Gains are a few per cent on computed measures; audible or felt effect unknown.
