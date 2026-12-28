@@ -304,3 +304,11 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - **Fault in the player:** play.modes can miss the strongly damped pole of a chamber. Impedance errors 10-45 % in some bands for test shapes with 0.2-0.28 mL and for three earlier trial shapes; their air work is void. The overall `z` error printed stays near 3-14 % and does not show it. dc.py prints the error by band. f3, N8 step 1 and N9 step 2 (open) are fitted well; h1 up to 3 % between 1 and 2.2 kHz.
 - refl.py is a second player without poles or fits (reflection function). It gives f3 +20 % over the same bore without the chamber (partial 4), as the modal player does: the cost of the chamber is real in this lip model.
 - All of this on one trumpet model (refT2).
+
+## A smaller chamber: about half the cost, two thirds of the gain (length/ih6.py, rs.py)
+- Same goal and limits, chamber capped at 0.10-0.26 mL. Error of 30 notes against the size: none 20.05, 0.08 mL 19.8, **0.16 mL 19.28 (n57)**, 0.18-0.21 mL 19.3, 0.37 mL 19.1. Beyond 0.16 mL little is gained.
+- n57: six necks of 0.42 mm diameter, 12.9 mm long, 57 mm from the rim, 0.158 mL; length 87.0 mm; throat 3.60; slide 10 mm further in (assumption).
+- Air work against the Schilke 16C4 backbore, lips B/A/H. Modal player: 1.06 / 1.07 / 1.05, worst condition 1.16-1.18. Reflection player, open notes only, same pitch: 1.05 / 0.99 / 1.05; each at its own easiest pitch: 1.10 / 1.04 / 1.09. Against Bach 10, modal: 1.01 / 1.04 / 1.03, worst 1.16-1.30.
+- Real attack of the 6th and 8th against the Schilke backbore, mean 0.96-1.00, worst 1.00.
+- The modal fit of n57 is off by 4-5 % between 200 and 1500 Hz (missed chamber pole, see above); hence the second player.
+- Not checked: losses from fast air in the necks at loud playing (linear estimate about 8 m/s at 2 kPa, 500 Hz), sensitivity to machining errors, other trumpets.

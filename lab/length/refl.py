@@ -3,7 +3,7 @@ import os,sys
 for k in('OPENBLAS_NUM_THREADS','NUMBA_NUM_THREADS'):os.environ[k]='1'
 P=[os.path.abspath(p) for p in sys.argv[1:]];QQ=tuple(int(v) for v in os.environ.get('QR','2,4,6').split(','));sys.argv=['ev.py','B']
 import ev,numpy as np,json;from numba import njit;from multiprocessing import Pool
-LIP=(3.808,.459,.000189,1.85,0.,0.,2.302);DT=1/96000;N=16384;K=8192
+LIP=dict(B=(3.808,.459,.000189,1.85,0.,0.,2.302),A=(3.808,.459,.000189,2.038,0.,0.,2.302),H=(3.,.65,.000189,1.85,0.,0.,2.302))[os.environ.get('LIPN','B')];DT=1/96000;N=16384;K=8192
 @njit(cache=True,fastmath=True)
 def play(r,zc,Pm,hz,n,rho,lip):
     q,m,gap,ar,_,_,zo=lip;w=2*np.pi*hz;k=w*w;rr=w/q;ka=k*ar*ar;ra=np.sqrt(ka)/q;y=gap;v=0.;ax=0.;av=0.;K=len(r);g=np.zeros(n+K);u=np.zeros(n);p=0.;pp=np.zeros(n);zi=zc*(1+r[0])/(1-r[0]);rv=r[::-1].copy();dt=1/96000
