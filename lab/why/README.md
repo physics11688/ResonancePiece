@@ -68,6 +68,8 @@ Measured background: [Boutin et al., ICSV26 2019](https://www.phys.unsw.edu.au/j
 **Do the bore rankings survive? (rank.py, 17 bores)** Air work: yes (rank correlation 0.99 at S 20, 0.94 at S 40 mm2). Attack: mostly (0.82, 0.76). Threshold: weakly (0.60, 0.58), hold: no (differences were within noise). z1 and v1: air work -5 -> -8..-10 %, but their small attack gain (-1.5 %) is gone.
 
 ## 6. Support above and below the opening (plate.py, sup.py, loud.py)
+
+**A real, soft contact does not deliver this: see `lab/ledge`. The table holds for a perfect hold only.**
 One lip as an elastic half plate (a stretched membrane gives the same picture), held by a rim of 16.5 mm inner diameter, free along the opening:
 
 | | S | opening width | mass per area | pitch at the same tissue |

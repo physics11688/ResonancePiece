@@ -430,3 +430,5 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - 37 shapes reduce to about two numbers (cup volume, inertance); mouthpiece walls take only 4-10 % of the breath; changing the lip numbers by 20 % improves attack, starting pressure and air together, which no bore shape did. Bore search under a fixed lip is closed.
 
 - **2026-12-28, moving lip area:** swept flow added to the fast player. "Narrower = 17-37 % lower threshold" withdrawn (one-mode lip only). Air-work ranking of bores holds; z1's attack gain does not. New lead: support above and below the opening (area down, width kept) improves attack, lowest pressure, air work and hold together; depends on an ideal support, unmeasured S, and low notes with a slacker lip. `lab/why/README.md` 5-6.
+
+- **2026-12-29, real ledge:** lip plate that can touch and leave a ledge. With soft tissue the gain of the ideal support almost vanishes (0-4 %); a fixed ledge touches on low notes, not on high ones (bulge 3.9 against 0.4 mm). Withdrawn as a design prospect. `lab/ledge`.
