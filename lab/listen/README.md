@@ -1,0 +1,4 @@
+# Blind listening, 2026-12-28 (computed sound, sent to the owner as five WAV files)
+Five pairs, 8.4 s each: Bach 10 against z1 (twice), Bach 10 against v1 (twice), Bach 10 against itself (once); order of pairs and within pairs drawn at random. Question: which sounds better, first, second, or no difference; answers are written down before the key is opened. The key is in KEY_open_after_answers.b64 (base64 of the JSON); sha256 of the JSON: 09e311e3d99785abd8e6d32a927f9bd3d7b37e4e834c3f8c86967a4bc8fcc745.
+
+Lip B, 97 dB at 1 m for every note, no room, no steepening of the wave in the tube (real loud playing is brighter). Every note was moved exactly onto the pitch, so the pairs compare tone and start of the note, not intonation or ease. Programs: sound.py with sw3.py, blind.py (paths of the working machine).

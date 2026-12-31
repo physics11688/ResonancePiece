@@ -1,0 +1,1 @@
+for k in A B C;do for s in 0 1;do CUP=fix python3 r8.py opt sf$k 2 $s > sf${k}_$s.log 2>&1 & CUP=vol python3 r8.py opt sv$k 2 $s > sv${k}_$s.log 2>&1 & done;wait;cat sf${k}_?.log; grep pred sv${k}_?.log;for t in B A H;do python3 s3.py $t sf$k/*.json sv$k/*.json;done;done;CUP=fix python3 r8.py opt r99 0 0

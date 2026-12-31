@@ -66,7 +66,8 @@ fn play(d:&Disc,profile:LipProfile,pressure:f64,hz:f64,dt:f64,steps:usize,mut ro
     for step in 0..steps{
         let time=step as f64*dt;
         let mouth=pressure*(time/ramp).clamp(0.,1.);
-        let old=p;lip.step(mouth-old,dt);
+        let old=p;let sweep=profile.sweep;
+        if sweep==0.{lip.step(mouth-old,dt);}
         // Free response: state advanced one step with zero flow.
         let (mut free,mut micfree)=(0.,0.);
         for k in 0..n{
@@ -75,9 +76,22 @@ fn play(d:&Disc,profile:LipProfile,pressure:f64,hz:f64,dt:f64,steps:usize,mut ro
             let (a,b)=(er*yr[k]-ei*yi[k],er*yi[k]+ei*yr[k]);yr[k]=a;yi[k]=b;micfree+=a;
         }
         free*=2.;micfree*=2.;
-        let u=lip.flow(mouth-0.5*(old+free),0.5*d.zinst);
-        for k in 0..n{xr[k]+=d.gzr[k]*u;xi[k]+=d.gzi[k]*u;yr[k]+=d.ghr[k]*u;yi[k]+=d.ghi[k]*u;}
-        p=free+d.zinst*u;let mic=micfree+d.hinst*u;
+        let (u,swept)=if sweep==0.{(lip.flow(mouth-0.5*(old+free),0.5*d.zinst),0.)}else{
+            // Lip surface moving into the cup, reciprocal to its pressure drive: the outward mode gets dp/m, so it
+            // displaces sweep*v; the axial mode gets 0.35 dp/m, so it displaces 0.35*sweep*v. Lip and cup pressure are
+            // solved together at the midpoint (fixed point, contraction about dt*sweep*zinst/m ~ 1e-3), so the coupling
+            // exchanges energy without creating it.
+            let start=lip;let mut pn=old;let (mut u,mut sw)=(0.,0.);
+            for _ in 0..4{
+                lip=start;lip.step(mouth-0.5*(old+pn),dt);
+                sw=sweep*0.5*(start.v+lip.v+0.35*(start.axial_v+lip.axial_v));
+                let base=free+d.zinst*sw;u=lip.flow(mouth-0.5*(old+base),0.5*d.zinst);pn=base+d.zinst*u;
+            }
+            (u,sw)
+        };
+        let q=u+swept;
+        for k in 0..n{xr[k]+=d.gzr[k]*q;xi[k]+=d.gzi[k]*q;yr[k]+=d.ghr[k]*q;yi[k]+=d.ghi[k]*q;}
+        p=free+d.zinst*q;let mic=micfree+d.hinst*q;
         if !p.is_finite()||!lip.y.is_finite()||p.abs()>1e6{return Err(format!("unstable modal state step {step}").into())}
         row(time+dt,mouth,p,lip.y,u,mic);
     }
@@ -218,6 +232,16 @@ mod tests{
         let dt=1./96000.;let f=233.;let go=|tau:f64|{let x:Vec<f64>=(0..28800).map(|i|{let t=i as f64*dt;50.+(1.-(-t/tau).exp())*(2.*std::f64::consts::PI*f*t).sin()}).collect();
             fine_attack(&x,&Metrics{rms:0.5f64.sqrt(),f0:f,clarity:1.,mean:50.},dt)};
         let (a,b)=(go(0.010),go(0.0102));assert!((a-0.010*10f64.ln()-0.5/f).abs()<4e-4,"{a}");assert!(b>a+2e-4&&b<a+8e-4,"{a} {b}");
+    }
+    // Without mouth pressure and with undamped lip and nearly undamped cup the coupled pair must neither gain nor lose energy visibly:
+    // two frequencies split by the coupling, amplitude kept over 0.2 s (jet flow is zero because the gap is far negative).
+    #[test]fn swept_flow_makes_no_energy(){
+        let c=1e-11;let w=2.*std::f64::consts::PI*700.;let m=Modes{dz:0.,dh:0.,a:vec![C64{re:-0.01,im:w}],rz:vec![C64{re:0.5/c,im:0.}],rh:vec![C64{re:0.,im:0.}]};
+        let dt=1./96000.;let d=Disc::new(&m,dt).unwrap();let pr=LipProfile{q:1e9,mass:0.46,gap:0.,axial_ratio:1.85,cross:0.,sweep:4e-5,zopen:1e6,width:0.007};
+        let (mut early,mut late)=(0.0f64,0.0f64);
+        // a short mouth pulse is not available, so drive with the ramp and look at the oscillating part only
+        play(&d,pr,200.,466.,dt,19200,|t,_,p,_,_,_|{let a=p.abs();if t>0.04&&t<0.08{early=early.max(a)}else if t>0.16{late=late.max(a)}}).unwrap();
+        assert!(early>0.&&late<early*1.02&&late>early*0.9,"{early} {late}");
     }
     // Constant flow: the exact zero-order-hold recursion must settle at Z(0)=d+2Re(-r/a).
     #[test]fn zoh_step_reaches_dc_impedance(){

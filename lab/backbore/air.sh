@@ -1,0 +1,1 @@
+cd "$(dirname "$0")/fin"; for t in B A H;do for n in "$@";do echo $t $n;done;done | OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 xargs -P 4 -L1 sh -c '[ $0 = H ] && export TM_LIP=3.0,0.65,0.000189,1.85,0,0,2.302 PT_TAG=_H; [ $0 = A ] && export TM_LIP=3.808,0.459,0.000189,2.038,0,0,2.302 PT_TAG=_A; python3 "$PWD"/../../air.py $PWD/w $1'
