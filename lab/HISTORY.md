@@ -432,3 +432,5 @@ Measure as in the last section, with the tuning slide moved in the model until o
 - **2026-12-28, moving lip area:** swept flow added to the fast player. "Narrower = 17-37 % lower threshold" withdrawn (one-mode lip only). Air-work ranking of bores holds; z1's attack gain does not. New lead: support above and below the opening (area down, width kept) improves attack, lowest pressure, air work and hold together; depends on an ideal support, unmeasured S, and low notes with a slacker lip. `lab/why/README.md` 5-6.
 
 - **2026-12-29, real ledge:** lip plate that can touch and leave a ledge. With soft tissue the gain of the ideal support almost vanishes (0-4 %); a fixed ledge touches on low notes, not on high ones (bulge 3.9 against 0.4 mm). Withdrawn as a design prospect. `lab/ledge`.
+
+- **2026-12-31, force:** ledge idea closed (the player can do the same by closing the lips). Measured mouthpiece force (Kenny 1985, 60 players) rises 6-7 times from G3 to C6. Cup that gets shallower under pressure (patents 1891-1925): air work on high notes -15..-33 % at 2 mm, but about 45 cents sharp. `lab/force`.

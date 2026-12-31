@@ -19,3 +19,6 @@
 Not settled: the pressed-in case, last row. It suggests help on the upper notes and little change on the low ones IF the ledge comes forward only on high notes. The -35 % is a single coarse-grid value next to +1 % on partial 6, so it is not a result yet.
 
 Coarse grids: thresholds in 150 Pa steps, lip tuning in 67-cent steps; attack and work changes below about 2 % and thresholds or hold changes of one step mean nothing.
+
+## The pressed-in ledge, settled (fine.py)
+The player's rest opening of the lips was set free (0.05-0.4 mm) with and without the ledge. At the best opening the air work is the same within 5 % at 85 dB and 3 % at 92 dB (partials 6 and 8, ledge pressed 0-1 mm). Pressing a ledge into the lip mainly closes the lips, which the player can do without it. The earlier "-35 %" came from one fixed opening. **Ledge idea closed, fixed or moving.**
